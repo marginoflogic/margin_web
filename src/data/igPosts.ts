@@ -9,7 +9,7 @@ export interface IgPost {
 export const igPosts: IgPost[] = [
   {
     date: "28 Nov, 2026",
-    image: "/ig/26-11-28.png",
+    image: "/ig/2026-11-28.png",
     url: "https://www.instagram.com/p/DgSk-o3pvyg/",
     preview:"Why multiple currency pairs often drop together.",
     moreText: `Many retail traders open positions on several different charts at once, believing they are spreading risk across independent setups. In reality, those trades often move in the exact same direction and hit their stop-losses within the same minute. The mechanical reason behind this is currency correlation.
