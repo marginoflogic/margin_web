@@ -489,7 +489,10 @@ const web3formsKey = "71b2cd72-5c28-4670-8e08-ac201aaf5fff";
             </legend>
 
             <!-- Single Active Level -->
-            <label class="border-border hover:border-accent/60 flex cursor-pointer items-start justify-between gap-4 rounded-md border p-4 transition-colors">
+            <label
+              id="row-sal"
+              class="border-border hover:border-accent/60 flex cursor-pointer items-start justify-between gap-4 rounded-md border p-4 transition-colors"
+            >
               <div class="flex items-start gap-3">
                 <input
                   type="checkbox"
@@ -510,7 +513,10 @@ const web3formsKey = "71b2cd72-5c28-4670-8e08-ac201aaf5fff";
             </label>
 
             <!-- Continuous 30-Pair Coverage -->
-            <div class="border-border hover:border-accent/60 rounded-md border p-4 transition-colors">
+            <div
+              id="row-30pc"
+              class="border-border hover:border-accent/60 rounded-md border p-4 transition-colors"
+            >
               <label class="flex cursor-pointer items-start justify-between gap-4">
                 <div class="flex items-start gap-3">
                   <input
@@ -532,11 +538,11 @@ const web3formsKey = "71b2cd72-5c28-4670-8e08-ac201aaf5fff";
                   id="svc-30pc-price"
                   class="text-base font-semibold whitespace-nowrap"
                 >
-                  €250 <span class="text-xs font-normal opacity-75">/ 3 months</span>
+                  <span class="text-xs font-normal opacity-75">Select duration</span>
                 </span>
               </label>
 
-              <!-- Duration Selector -->
+              <!-- Duration Selector (no default selection) -->
               <div
                 id="svc-30pc-durations"
                 class="border-border mt-4 hidden grid-cols-3 gap-3 border-t pt-4"
@@ -547,7 +553,6 @@ const web3formsKey = "71b2cd72-5c28-4670-8e08-ac201aaf5fff";
                     name="coverage_duration"
                     value="250"
                     data-label="3 months"
-                    checked
                     class="sr-only"
                   />
                   <span class="font-semibold">€250</span>
@@ -579,7 +584,10 @@ const web3formsKey = "71b2cd72-5c28-4670-8e08-ac201aaf5fff";
             </div>
 
             <!-- Active Level Management -->
-            <label class="border-border hover:border-accent/60 flex cursor-pointer items-start justify-between gap-4 rounded-md border p-4 transition-colors">
+            <label
+              id="row-alm"
+              class="border-border hover:border-accent/60 flex cursor-pointer items-start justify-between gap-4 rounded-md border p-4 transition-colors"
+            >
               <div class="flex items-start gap-3">
                 <input
                   type="checkbox"
@@ -602,7 +610,10 @@ const web3formsKey = "71b2cd72-5c28-4670-8e08-ac201aaf5fff";
             </label>
 
             <!-- Monthly Trading Consultation -->
-            <label class="border-border hover:border-accent/60 flex cursor-pointer items-start justify-between gap-4 rounded-md border p-4 transition-colors">
+            <label
+              id="row-mc"
+              class="border-border hover:border-accent/60 flex cursor-pointer items-start justify-between gap-4 rounded-md border p-4 transition-colors"
+            >
               <div class="flex items-start gap-3">
                 <input
                   type="checkbox"
@@ -624,6 +635,39 @@ const web3formsKey = "71b2cd72-5c28-4670-8e08-ac201aaf5fff";
               </span>
             </label>
           </fieldset>
+
+          <!-- Standalone ALM Verification -->
+          <div
+            id="alm-standalone-fields"
+            class="border-accent/40 hidden space-y-4 rounded-md border p-4"
+          >
+            <div>
+              <label for="alm-base-ref" class="mb-2 block text-sm font-medium">
+                Active Base Order Reference (SAL or 30PC){" "}
+                <span class="text-accent">*</span>
+              </label>
+              <input
+                type="text"
+                id="alm-base-ref"
+                name="base_order_reference"
+                placeholder="e.g. #261128-XXXX"
+                class="border-border bg-background focus:ring-accent w-full rounded-md border px-3.5 py-2.5 text-base focus:ring-1 focus:outline-none"
+              />
+            </div>
+
+            <label class="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
+              <input
+                type="checkbox"
+                id="alm-base-confirm"
+                class="accent-accent mt-1 size-4 shrink-0 cursor-pointer"
+              />
+              <span class="opacity-85">
+                I confirm that I have an active Single Active Level (SAL) or
+                Continuous 30-Pair Coverage (30PC) service under this Order
+                Reference.
+              </span>
+            </label>
+          </div>
 
           <!-- Customer Email -->
           <div>
@@ -780,12 +824,27 @@ const web3formsKey = "71b2cd72-5c28-4670-8e08-ac201aaf5fff";
       "order-submit-btn"
     ) as HTMLButtonElement | null;
 
+    const rowSAL = document.getElementById("row-sal");
+    const row30PC = document.getElementById("row-30pc");
+    const rowALM = document.getElementById("row-alm");
+    const rowMC = document.getElementById("row-mc");
+
     const cbSAL = document.getElementById("svc-sal") as HTMLInputElement | null;
     const cb30PC = document.getElementById("svc-30pc") as HTMLInputElement | null;
     const cbALM = document.getElementById("svc-alm") as HTMLInputElement | null;
     const cbMC = document.getElementById("svc-mc") as HTMLInputElement | null;
+
     const durationsBox = document.getElementById("svc-30pc-durations");
     const price30PCEl = document.getElementById("svc-30pc-price");
+
+    const almStandaloneFields = document.getElementById("alm-standalone-fields");
+    const almBaseRef = document.getElementById(
+      "alm-base-ref"
+    ) as HTMLInputElement | null;
+    const almBaseConfirm = document.getElementById(
+      "alm-base-confirm"
+    ) as HTMLInputElement | null;
+
     const emailInput = document.getElementById(
       "order-email"
     ) as HTMLInputElement | null;
@@ -802,12 +861,19 @@ const web3formsKey = "71b2cd72-5c28-4670-8e08-ac201aaf5fff";
       !errorEl ||
       !totalEl ||
       !submitBtn ||
+      !rowSAL ||
+      !row30PC ||
+      !rowALM ||
+      !rowMC ||
       !cbSAL ||
       !cb30PC ||
       !cbALM ||
       !cbMC ||
       !durationsBox ||
       !price30PCEl ||
+      !almStandaloneFields ||
+      !almBaseRef ||
+      !almBaseConfirm ||
       !emailInput
     ) {
       return;
@@ -826,9 +892,11 @@ const web3formsKey = "71b2cd72-5c28-4670-8e08-ac201aaf5fff";
       const checked = form.querySelector<HTMLInputElement>(
         'input[name="coverage_duration"]:checked'
       );
-      const price = checked ? Number(checked.value) : 250;
-      const label = checked?.dataset.label ?? "3 months";
-      return { price, label };
+      if (!checked) return null;
+      return {
+        price: Number(checked.value),
+        label: checked.dataset.label ?? "",
+      };
     };
 
     const updateSummary = () => {
@@ -836,13 +904,19 @@ const web3formsKey = "71b2cd72-5c28-4670-8e08-ac201aaf5fff";
 
       if (cbSAL.checked) total += 100;
 
-      const { price: covPrice, label: covLabel } = getSelectedDuration();
-      price30PCEl.innerHTML = `€${covPrice} <span class="text-xs font-normal opacity-75">/ ${covLabel}</span>`;
+      const selectedDuration = getSelectedDuration();
+      if (selectedDuration) {
+        price30PCEl.innerHTML = `€${selectedDuration.price} <span class="text-xs font-normal opacity-75">/ ${selectedDuration.label}</span>`;
+      } else {
+        price30PCEl.innerHTML = `<span class="text-xs font-normal opacity-75">Select duration</span>`;
+      }
 
       if (cb30PC.checked) {
         durationsBox.classList.remove("hidden");
         durationsBox.classList.add("grid");
-        total += covPrice;
+        if (selectedDuration) {
+          total += selectedDuration.price;
+        }
       } else {
         durationsBox.classList.add("hidden");
         durationsBox.classList.remove("grid");
@@ -850,6 +924,17 @@ const web3formsKey = "71b2cd72-5c28-4670-8e08-ac201aaf5fff";
 
       if (cbALM.checked) total += 50;
       if (cbMC.checked) total += 30;
+
+      const isStandaloneALM = cbALM.checked && !cbSAL.checked && !cb30PC.checked;
+      if (isStandaloneALM) {
+        almStandaloneFields.classList.remove("hidden");
+        almBaseRef.required = true;
+        almBaseConfirm.required = true;
+      } else {
+        almStandaloneFields.classList.add("hidden");
+        almBaseRef.required = false;
+        almBaseConfirm.required = false;
+      }
 
       totalEl.textContent = `€${total}`;
       errorEl.classList.add("hidden");
@@ -862,6 +947,28 @@ const web3formsKey = "71b2cd72-5c28-4670-8e08-ac201aaf5fff";
       errorEl.classList.add("hidden");
       submitBtn.disabled = false;
       submitBtn.textContent = "Submit Order";
+
+      form
+        .querySelectorAll<HTMLInputElement>('input[name="coverage_duration"]')
+        .forEach(radio => {
+          radio.checked = false;
+        });
+
+      const showSAL = initialCode === "SAL";
+      const show30PC = initialCode === "30PC";
+      const showALM =
+        initialCode === "SAL" ||
+        initialCode === "30PC" ||
+        initialCode === "ALM";
+      const showMC =
+        initialCode === "SAL" ||
+        initialCode === "30PC" ||
+        initialCode === "MC";
+
+      rowSAL.classList.toggle("hidden", !showSAL);
+      row30PC.classList.toggle("hidden", !show30PC);
+      rowALM.classList.toggle("hidden", !showALM);
+      rowMC.classList.toggle("hidden", !showMC);
 
       cbSAL.checked = initialCode === "SAL";
       cb30PC.checked = initialCode === "30PC";
@@ -924,17 +1031,49 @@ const web3formsKey = "71b2cd72-5c28-4670-8e08-ac201aaf5fff";
         items.push("- Single Active Level (SAL) — €100 / one-time");
         total += 100;
       }
+
       if (cb30PC.checked) {
-        const { price, label } = getSelectedDuration();
+        const selectedDuration = getSelectedDuration();
+        if (!selectedDuration) {
+          errorEl.textContent =
+            "Please select a coverage duration (3, 6, or 12 months) for 30-Pair Coverage.";
+          errorEl.classList.remove("hidden");
+          return;
+        }
         codes.push("30PC");
-        items.push(`- Continuous 30-Pair Coverage (30PC) — €${price} / ${label}`);
-        total += price;
+        items.push(
+          `- Continuous 30-Pair Coverage (30PC) — €${selectedDuration.price} / ${selectedDuration.label}`
+        );
+        total += selectedDuration.price;
       }
+
+      const isStandaloneALM = cbALM.checked && !cbSAL.checked && !cb30PC.checked;
+      const baseRefVal = almBaseRef.value.trim();
+
+      if (isStandaloneALM) {
+        if (!baseRefVal) {
+          errorEl.textContent =
+            "Please enter your active SAL or 30PC Order Reference.";
+          errorEl.classList.remove("hidden");
+          return;
+        }
+        if (!almBaseConfirm.checked) {
+          errorEl.textContent =
+            "Please confirm that you have an active SAL or 30PC service.";
+          errorEl.classList.remove("hidden");
+          return;
+        }
+      }
+
       if (cbALM.checked) {
         codes.push("ALM");
-        items.push("- Active Level Management & Risk Support (ALM) — +€50 / one-time add-on");
+        const almSuffix = isStandaloneALM ? ` (Base Ref: ${baseRefVal})` : "";
+        items.push(
+          `- Active Level Management & Risk Support (ALM) — +€50 / one-time add-on${almSuffix}`
+        );
         total += 50;
       }
+
       if (cbMC.checked) {
         codes.push("MC");
         items.push("- Monthly Trading Consultation (MC) — €30 / 30 days");
@@ -962,13 +1101,14 @@ const web3formsKey = "71b2cd72-5c28-4670-8e08-ac201aaf5fff";
 
       const orderId = generateOrderId();
 
-      const payload = {
+      const payload: Record<string, string | boolean> = {
         access_key: accessKey,
         subject: `Order #${orderId} | ${codes.join("+")}`,
         from_name: "Margin of Logic Order",
         order_id: orderId,
         email: emailInput.value.trim(),
         services: items.join("\n"),
+        ...(isStandaloneALM ? { base_order_reference: baseRefVal } : {}),
         total: `€${total}`,
         payment_currency: currencyRadio.value,
         botcheck: botcheckInput?.checked ?? false,
