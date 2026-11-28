@@ -6,6 +6,7 @@ import Main from "@/components/Main.astro";
 
 const email = "MarginOfLogic@protonmail.com";
 const web3formsKey = "71b2cd72-5c28-4670-8e08-ac201aaf5fff";
+const sheetsWebhookUrl = "https://script.google.com/macros/s/AKfycbwCoJTGcgOp5qH0jeP7SFua9Ve3kkE7W4necr6zOoG3M26XFG7mpjjIHqbPTqMtl0Hy/exec";
 ---
 
 <Layout title="Collaboration | Margin of Logic">
@@ -448,6 +449,7 @@ const web3formsKey = "71b2cd72-5c28-4670-8e08-ac201aaf5fff";
     <div
       id="order-modal"
       data-access-key={web3formsKey}
+      data-sheets-url={sheetsWebhookUrl}
       class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
@@ -811,6 +813,7 @@ const web3formsKey = "71b2cd72-5c28-4670-8e08-ac201aaf5fff";
     modal.dataset.initialized = "true";
 
     const accessKey = modal.dataset.accessKey ?? "";
+    const sheetsUrl = modal.dataset.sheetsUrl ?? "";
     const closeBtn = document.getElementById("order-modal-close");
     const doneBtn = document.getElementById("order-done-btn");
     const form = document.getElementById("order-form") as HTMLFormElement | null;
@@ -1114,6 +1117,31 @@ const web3formsKey = "71b2cd72-5c28-4670-8e08-ac201aaf5fff";
         botcheck: botcheckInput?.checked ?? false,
       };
 
+      const logToSheets = async (status: string) => {
+        if (!sheetsUrl) return;
+        try {
+          await fetch(sheetsUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+              "Content-Type": "text/plain;charset=utf-8",
+            },
+            body: JSON.stringify({
+              order_id: orderId,
+              codes: codes.join("+"),
+              email: emailInput.value.trim(),
+              services: items.join("\n"),
+              base_order_reference: isStandaloneALM ? baseRefVal : "",
+              total: `€${total}`,
+              payment_currency: currencyRadio.value,
+              web3forms_status: status,
+            }),
+          });
+        } catch {
+          // Neprerušuje odoslanie formulára pri prípadnom výpadku Sheets
+        }
+      };
+
       try {
         const response = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
@@ -1126,6 +1154,7 @@ const web3formsKey = "71b2cd72-5c28-4670-8e08-ac201aaf5fff";
 
         const result = await response.json();
         if (response.ok && result.success) {
+          await logToSheets("OK");
           refDisplay.textContent = `#${orderId}`;
           summaryServicesEl.innerHTML = "";
           items.forEach(item => {
@@ -1140,6 +1169,7 @@ const web3formsKey = "71b2cd72-5c28-4670-8e08-ac201aaf5fff";
           throw new Error("Submission failed");
         }
       } catch {
+        await logToSheets("FAILED");
         errorEl.textContent =
           "Order submission failed. Please try again or contact MarginOfLogic@protonmail.com directly.";
         errorEl.classList.remove("hidden");
