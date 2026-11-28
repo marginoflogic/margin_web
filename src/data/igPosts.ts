@@ -7,6 +7,25 @@ export interface IgPost {
 }
 
 export const igPosts: IgPost[] = [
+  {
+    date: "28 Nov, 2026",
+    image: "/ig/26-11-28.png",
+    url: "https://www.instagram.com/p/DgSk-o3pvyg/",
+    preview:"Why multiple currency pairs often drop together.",
+    moreText: `Many retail traders open positions on several different charts at once, believing they are spreading risk across independent setups. In reality, those trades often move in the exact same direction and hit their stop-losses within the same minute. The mechanical reason behind this is currency correlation.
+
+Financial instruments do not move in isolation. In the foreign exchange market, every pair consists of two currencies. When a trader opens buy positions on EUR/USD, GBP/USD, and AUD/USD at the same time, those are not three separate trades. Every single one of those positions relies on the US dollar getting weaker. The same mechanism happens in crypto markets when multiple altcoins drop together alongside Bitcoin.
+
+If an account risks one percent on each of those three currency pairs, the real risk is not one percent per trade. The account is actually risking three percent on a single market outcome. When large banks and funds move capital into the US dollar, all three pairs drop simultaneously. Over recent months, many currency pairs experienced long, synchronized downward moves driven by the exact same institutional capital flows. Traders who ignored correlation took multiplied losses from one single shift in market volume.
+
+Professional execution never evaluates an open position by itself. Before placing any new order, structured risk management calculates the total exposure to each individual currency across the entire account. If a trader already holds exposure to one currency, adding a second correlated pair either requires reducing position size or skipping the entry completely.
+
+Consistent, documented trading results depend on controlling hidden risk before an order fills.
+
+Understanding how institutional flows connect multiple instruments—and managing total account exposure actively—prevents single market shifts from turning into major account drawdowns.
+
+`,
+  },
     {
     date: "27 Nov, 2026",
     image: "/ig/26-11-27.png",
