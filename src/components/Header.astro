@@ -108,6 +108,14 @@ const isActive = (path: string) => {
             href={getRelativeLocaleUrl(locale, "collaboration")}
             class:list={{ "active-nav": isActive("/collaboration") }}
           >
+<li class="col-span-2">
+          <a
+            href={getRelativeLocaleUrl(locale, "performance")}
+            class:list={{ "active-nav": isActive("/performance") }}
+          >
+            Performance
+          </a>
+        </li>
             Collaboration
           </a>
         </li>
