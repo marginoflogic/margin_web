@@ -160,7 +160,7 @@ import Main from "@/components/Main.astro";
                 <circle cx="120" cy="72" r="4.5" class="fill-accent/70" />
                 <circle cx="400" cy="38" r="5" class="fill-accent" />
 
-                <!-- Smaller, Proportional Value Labels -->
+                <!-- Value Labels -->
                 <text x="120" y="58" text-anchor="middle" fill="currentColor" fill-opacity="0.85" font-size="13" font-family="monospace">
                   90,2%
                 </text>
@@ -264,6 +264,80 @@ import Main from "@/components/Main.astro";
         </aside>
       </div>
 
+      <!-- Platform Execution Logs (Monthly Screenshot Tabs) -->
+      <section class="border-border space-y-4 rounded-lg border p-5">
+        <div class="border-border flex flex-wrap items-center justify-between gap-4 border-b pb-3">
+          <div>
+            <h2 class="text-sm font-semibold tracking-wider uppercase opacity-85">
+              Platform Execution Logs
+            </h2>
+            <p class="mt-0.5 text-xs opacity-65">
+              Direct broker platform history screenshots. Click image to view full size.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Platform screenshots by month">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-log-tab="nov-2026"
+              class="border-accent bg-accent text-background cursor-pointer rounded border px-3.5 py-1.5 text-xs font-semibold transition-colors"
+            >
+              November 2026
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-log-tab="oct-2026"
+              class="border-border hover:border-accent hover:text-accent cursor-pointer rounded border px-3.5 py-1.5 text-xs font-semibold transition-colors"
+            >
+              October 2026
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB PANEL: NOVEMBER 2026 -->
+        <div data-log-panel="nov-2026" class="space-y-2">
+          <a
+            href="/performance/2026-11.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block overflow-hidden rounded-lg border border-border transition-opacity hover:opacity-95"
+          >
+            <img
+              src="/performance/2026-11.png"
+              alt="November 2026 broker platform closed trades history (31 trades)"
+              class="h-auto w-full object-contain"
+              loading="lazy"
+            />
+          </a>
+          <p class="text-xs opacity-60">
+            Period: 01/11/2026 – 30/11/2026 · 31 closed positions
+          </p>
+        </div>
+
+        <!-- TAB PANEL: OCTOBER 2026 -->
+        <div data-log-panel="oct-2026" class="hidden space-y-2">
+          <a
+            href="/performance/2026-10.jpg"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block overflow-hidden rounded-lg border border-border transition-opacity hover:opacity-95"
+          >
+            <img
+              src="/performance/2026-10.jpg"
+              alt="October 2026 broker platform closed trades history (41 trades)"
+              class="h-auto w-full object-contain"
+              loading="lazy"
+            />
+          </a>
+          <p class="text-xs opacity-60">
+            Period: 01/10/2026 – 31/10/2026 · 41 closed positions
+          </p>
+        </div>
+      </section>
+
       <!-- Methodology & Disclaimer -->
       <section class="border-border space-y-2 border-t pt-5 text-xs leading-relaxed opacity-70">
         <p>
@@ -282,3 +356,35 @@ import Main from "@/components/Main.astro";
   </Main>
   <Footer />
 </Layout>
+
+<script>
+  function initLogTabs() {
+    const tabs = document.querySelectorAll<HTMLButtonElement>("[data-log-tab]");
+    const panels = document.querySelectorAll<HTMLElement>("[data-log-panel]");
+    if (!tabs.length) return;
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.logTab;
+
+        tabs.forEach(t => {
+          const isActive = t.dataset.logTab === target;
+          t.setAttribute("aria-selected", String(isActive));
+          t.classList.toggle("border-accent", isActive);
+          t.classList.toggle("bg-accent", isActive);
+          t.classList.toggle("text-background", isActive);
+          t.classList.toggle("border-border", !isActive);
+          t.classList.toggle("hover:border-accent", !isActive);
+          t.classList.toggle("hover:text-accent", !isActive);
+        });
+
+        panels.forEach(p => {
+          p.classList.toggle("hidden", p.dataset.logPanel !== target);
+        });
+      });
+    });
+  }
+
+  initLogTabs();
+  document.addEventListener("astro:after-swap", initLogTabs);
+</script>
