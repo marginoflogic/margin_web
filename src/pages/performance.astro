@@ -1,1 +1,371 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Main from "@/components/Main.astro";
+---
 
+<Layout title="Trade Performance | Margin of Logic">
+  <Header />
+  <Main
+    pageTitle="Trade Performance"
+    pageDesc="Verified monthly execution logs and cumulative statistics across 30 monitored FX pairs."
+  >
+    <div class="space-y-10">
+      <!-- Cumulative Overview -->
+      <section class="space-y-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <p class="text-accent text-xs font-semibold tracking-wider uppercase">
+              Cumulative Record // Oct – Nov 2026
+            </p>
+            <h2 class="mt-1 text-base font-semibold">
+              Aggregate Execution Summary
+            </h2>
+          </div>
+          <span class="text-xs opacity-65">
+            Reported by position closing date · 30 monitored FX pairs
+          </span>
+        </div>
+
+        <!-- Cumulative KPI Grid -->
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div class="border-border rounded-lg border p-4">
+            <p class="text-xs tracking-wider uppercase opacity-65">Closed Trades</p>
+            <p class="mt-1 text-2xl font-bold">72</p>
+            <p class="mt-0.5 text-xs opacity-65">66W / 6L</p>
+          </div>
+          <div class="border-border rounded-lg border p-4">
+            <p class="text-xs tracking-wider uppercase opacity-65">Win Rate</p>
+            <p class="mt-1 text-2xl font-bold">91.7%</p>
+            <p class="mt-0.5 text-xs opacity-65">2 months</p>
+          </div>
+          <div class="border-accent/50 rounded-lg border p-4">
+            <p class="text-accent text-xs font-semibold tracking-wider uppercase">Net Pips</p>
+            <p class="mt-1 text-2xl font-bold">+3,925.1</p>
+            <p class="mt-0.5 text-xs opacity-65">+54.5 avg / trade</p>
+          </div>
+          <div class="border-border rounded-lg border p-4">
+            <p class="text-xs tracking-wider uppercase opacity-65">Avg Win</p>
+            <p class="mt-1 text-2xl font-bold">+62.9</p>
+            <p class="mt-0.5 text-xs opacity-65">pips</p>
+          </div>
+          <div class="border-border rounded-lg border p-4">
+            <p class="text-xs tracking-wider uppercase opacity-65">Avg Loss</p>
+            <p class="mt-1 text-2xl font-bold">-37.5</p>
+            <p class="mt-0.5 text-xs opacity-65">pips</p>
+          </div>
+          <div class="border-border rounded-lg border p-4">
+            <p class="text-xs tracking-wider uppercase opacity-65">Avg Duration</p>
+            <p class="mt-1 text-2xl font-bold">6.81d</p>
+            <p class="mt-0.5 text-xs opacity-65">weighted mean</p>
+          </div>
+        </div>
+
+        <!-- Cumulative Net Pips Chart (SVG) -->
+        <div class="border-border rounded-lg border p-5">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-semibold">Cumulative Net Pips Growth</h3>
+              <p class="text-xs opacity-65">
+                Monthly net pip contribution and running cumulative total
+              </p>
+            </div>
+            <div class="flex items-center gap-4 text-xs opacity-80">
+              <span class="flex items-center gap-1.5">
+                <span class="bg-accent inline-block size-2.5 rounded-full"></span>
+                Cumulative Total
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span class="bg-accent/30 border-accent/60 inline-block size-2.5 rounded-xs border"></span>
+                Monthly Net
+              </span>
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            <svg
+              viewBox="0 0 640 220"
+              class="h-auto w-full min-w-[420px]"
+              role="img"
+              aria-label="Cumulative Net Pips chart: October 2026 +1,467.1 pips, November 2026 +2,458.0 pips (Cumulative +3,925.1 pips)"
+            >
+              <!-- Horizontal Grid Lines -->
+              <line x1="60" y1="30" x2="600" y2="30" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 3" />
+              <line x1="60" y1="80" x2="600" y2="80" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 3" />
+              <line x1="60" y1="130" x2="600" y2="130" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 3" />
+              <line x1="60" y1="180" x2="600" y2="180" stroke="currentColor" stroke-opacity="0.25" />
+
+              <!-- Y-Axis Labels (0 to 4,500) -->
+              <text x="50" y="34" text-anchor="end" fill="currentColor" fill-opacity="0.6" font-size="11">4,500</text>
+              <text x="50" y="84" text-anchor="end" fill="currentColor" fill-opacity="0.6" font-size="11">3,000</text>
+              <text x="50" y="134" text-anchor="end" fill="currentColor" fill-opacity="0.6" font-size="11">1,500</text>
+              <text x="50" y="184" text-anchor="end" fill="currentColor" fill-opacity="0.6" font-size="11">0</text>
+
+              <!-- Monthly Bars -->
+              <!-- Oct 2026: +1,467.1 (height ~48.9px -> y=131.1) -->
+              <rect x="215" y="131" width="50" height="49" rx="3" class="fill-accent/25 stroke-accent/60" stroke-width="1" />
+              <!-- Nov 2026: +2,458.0 (height ~81.9px -> y=98.1) -->
+              <rect x="445" y="98" width="50" height="82" rx="3" class="fill-accent/25 stroke-accent/60" stroke-width="1" />
+
+              <!-- Cumulative Line (Start 0 -> Oct 1,467.1 -> Nov 3,925.1) -->
+              <!-- 0: (90, 180) | Oct: (240, 131) | Nov: (470, 49) -->
+              <polyline
+                fill="none"
+                class="stroke-accent"
+                stroke-width="2.5"
+                points="90,180 240,131 470,49"
+              />
+
+              <!-- Data Points -->
+              <circle cx="90" cy="180" r="4" class="fill-accent" />
+              <circle cx="240" cy="131" r="5" class="fill-accent" />
+              <circle cx="470" cy="49" r="5" class="fill-accent" />
+
+              <!-- Value Labels -->
+              <text x="240" y="119" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">
+                +1,467.1
+              </text>
+              <text x="470" y="37" text-anchor="middle" class="fill-accent" font-size="12" font-weight="700">
+                +3,925.1
+              </text>
+              <text x="470" y="90" text-anchor="middle" fill="currentColor" fill-opacity="0.75" font-size="10">
+                (+2,458.0 mo.)
+              </text>
+
+              <!-- X-Axis Labels -->
+              <text x="90" y="202" text-anchor="middle" fill="currentColor" fill-opacity="0.6" font-size="11">Start</text>
+              <text x="240" y="202" text-anchor="middle" fill="currentColor" fill-opacity="0.85" font-size="11" font-weight="500">Oct 2026</text>
+              <text x="470" y="202" text-anchor="middle" fill="currentColor" fill-opacity="0.85" font-size="11" font-weight="500">Nov 2026</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Monthly Breakdown Tabs -->
+      <section class="space-y-6">
+        <div class="border-border flex flex-wrap items-center justify-between gap-4 border-b pb-3">
+          <h2 class="text-sm font-semibold tracking-wider uppercase opacity-85">
+            Monthly Breakdown
+          </h2>
+          <div class="flex gap-2" role="tablist" aria-label="Monthly performance reports">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-month-tab="nov-2026"
+              class="border-accent bg-accent text-background cursor-pointer rounded border px-3.5 py-1.5 text-xs font-semibold transition-colors"
+            >
+              November 2026
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-month-tab="oct-2026"
+              class="border-border hover:border-accent hover:text-accent cursor-pointer rounded border px-3.5 py-1.5 text-xs font-semibold transition-colors"
+            >
+              October 2026
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 1: NOVEMBER 2026 -->
+        <div id="panel-nov-2026" data-month-panel="nov-2026" class="space-y-8">
+          <!-- KPI Row -->
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div class="border-border rounded-lg border p-4">
+              <p class="text-xs opacity-65">Closed Trades</p>
+              <p class="mt-1 text-xl font-bold">31</p>
+              <p class="mt-0.5 text-xs opacity-65">29W (93.5%) / 2L (6.5%)</p>
+            </div>
+            <div class="border-border rounded-lg border p-4">
+              <p class="text-xs opacity-65">Net Pips</p>
+              <p class="text-accent mt-1 text-xl font-bold">+2,458.0</p>
+              <p class="mt-0.5 text-xs opacity-65">+2,487.6 win / -29.6 loss</p>
+            </div>
+            <div class="border-border rounded-lg border p-4">
+              <p class="text-xs opacity-65">Avg / Median per Trade</p>
+              <p class="mt-1 text-xl font-bold">+79.3 / +79.2</p>
+              <p class="mt-0.5 text-xs opacity-65">Avg Win +85.8 · Avg Loss -14.8</p>
+            </div>
+            <div class="border-border rounded-lg border p-4">
+              <p class="text-xs opacity-65">Holding Duration</p>
+              <p class="mt-1 text-xl font-bold">7.07 days</p>
+              <p class="mt-0.5 text-xs opacity-65">Median 4.67d (1.04d – 28.12d)</p>
+            </div>
+          </div>
+
+          <!-- Directional Breakdown -->
+          <div class="space-y-3">
+            <h3 class="text-sm font-semibold">Directional Breakdown (Buy vs. Sell)</h3>
+            <div class="border-border overflow-x-auto rounded-lg border">
+              <table class="w-full text-left text-sm">
+                <thead class="border-border border-b text-xs uppercase opacity-70">
+                  <tr>
+                    <th class="px-4 py-3">Direction</th>
+                    <th class="px-4 py-3 text-right">Trades</th>
+                    <th class="px-4 py-3 text-right">Win Rate</th>
+                    <th class="px-4 py-3 text-right">Net Pips</th>
+                    <th class="px-4 py-3 text-right">Avg / Trade</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-border divide-y">
+                  <tr>
+                    <td class="px-4 py-2.5 font-medium">Buy (Long)</td>
+                    <td class="px-4 py-2.5 text-right">15</td>
+                    <td class="px-4 py-2.5 text-right">15 / 15 (100.0%)</td>
+                    <td class="px-4 py-2.5 text-right font-semibold">+1,347.2</td>
+                    <td class="px-4 py-2.5 text-right">+89.8</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-medium">Sell (Short)</td>
+                    <td class="px-4 py-2.5 text-right">16</td>
+                    <td class="px-4 py-2.5 text-right">14 / 16 (87.5%)</td>
+                    <td class="px-4 py-2.5 text-right font-semibold">+1,110.8</td>
+                    <td class="px-4 py-2.5 text-right">+69.4</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Instrument Breakdown -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-sm font-semibold">Performance by Instrument (12 Traded Pairs)</h3>
+              <span class="text-xs opacity-65">Sorted by net pips</span>
+            </div>
+            <div class="border-border overflow-x-auto rounded-lg border">
+              <table class="w-full text-left text-sm">
+                <thead class="border-border border-b text-xs uppercase opacity-70">
+                  <tr>
+                    <th class="px-4 py-3">Pair</th>
+                    <th class="px-4 py-3 text-right">Trades</th>
+                    <th class="px-4 py-3 text-right">Winning</th>
+                    <th class="px-4 py-3 text-right">Net Pips</th>
+                    <th class="px-4 py-3 text-right">Avg / Trade</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-border divide-y">
+                  <tr><td class="px-4 py-2 font-mono font-medium">USDCAD</td><td class="px-4 py-2 text-right">6</td><td class="px-4 py-2 text-right">6</td><td class="px-4 py-2 text-right font-semibold">+571.6</td><td class="px-4 py-2 text-right">+95.3</td></tr>
+                  <tr><td class="px-4 py-2 font-mono font-medium">GBPAUD</td><td class="px-4 py-2 text-right">2</td><td class="px-4 py-2 text-right">2</td><td class="px-4 py-2 text-right font-semibold">+309.7</td><td class="px-4 py-2 text-right">+154.9</td></tr>
+                  <tr><td class="px-4 py-2 font-mono font-medium">EURAUD</td><td class="px-4 py-2 text-right">2</td><td class="px-4 py-2 text-right">2</td><td class="px-4 py-2 text-right font-semibold">+284.7</td><td class="px-4 py-2 text-right">+142.4</td></tr>
+                  <tr><td class="px-4 py-2 font-mono font-medium">CHFJPY</td><td class="px-4 py-2 text-right">6</td><td class="px-4 py-2 text-right">5</td><td class="px-4 py-2 text-right font-semibold">+229.9</td><td class="px-4 py-2 text-right">+38.3</td></tr>
+                  <tr><td class="px-4 py-2 font-mono font-medium">GBPUSD</td><td class="px-4 py-2 text-right">4</td><td class="px-4 py-2 text-right">4</td><td class="px-4 py-2 text-right font-semibold">+208.7</td><td class="px-4 py-2 text-right">+52.2</td></tr>
+                  <tr><td class="px-4 py-2 font-mono font-medium">EURCHF</td><td class="px-4 py-2 text-right">4</td><td class="px-4 py-2 text-right">3</td><td class="px-4 py-2 text-right font-semibold">+208.5</td><td class="px-4 py-2 text-right">+52.1</td></tr>
+                  <tr><td class="px-4 py-2 font-mono font-medium">AUDJPY</td><td class="px-4 py-2 text-right">1</td><td class="px-4 py-2 text-right">1</td><td class="px-4 py-2 text-right font-semibold">+189.8</td><td class="px-4 py-2 text-right">+189.8</td></tr>
+                  <tr><td class="px-4 py-2 font-mono font-medium">GBPCAD</td><td class="px-4 py-2 text-right">1</td><td class="px-4 py-2 text-right">1</td><td class="px-4 py-2 text-right font-semibold">+112.0</td><td class="px-4 py-2 text-right">+112.0</td></tr>
+                  <tr><td class="px-4 py-2 font-mono font-medium">AUDCAD</td><td class="px-4 py-2 text-right">1</td><td class="px-4 py-2 text-right">1</td><td class="px-4 py-2 text-right font-semibold">+102.5</td><td class="px-4 py-2 text-right">+102.5</td></tr>
+                  <tr><td class="px-4 py-2 font-mono font-medium">NZDCHF</td><td class="px-4 py-2 text-right">2</td><td class="px-4 py-2 text-right">2</td><td class="px-4 py-2 text-right font-semibold">+84.6</td><td class="px-4 py-2 text-right">+42.3</td></tr>
+                  <tr><td class="px-4 py-2 font-mono font-medium">AUDUSD</td><td class="px-4 py-2 text-right">1</td><td class="px-4 py-2 text-right">1</td><td class="px-4 py-2 text-right font-semibold">+79.2</td><td class="px-4 py-2 text-right">+79.2</td></tr>
+                  <tr><td class="px-4 py-2 font-mono font-medium">AUDNZD</td><td class="px-4 py-2 text-right">1</td><td class="px-4 py-2 text-right">1</td><td class="px-4 py-2 text-right font-semibold">+76.8</td><td class="px-4 py-2 text-right">+76.8</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Execution & Risk Mechanics Note -->
+          <div class="border-border space-y-2 rounded-lg border p-5 text-sm leading-relaxed opacity-85">
+            <h3 class="font-semibold opacity-100">Execution &amp; Risk Mechanics Context</h3>
+            <p>
+              The near-identical mean (+79.3 pips) and median (+79.2 pips) indicate balanced
+              distribution across 12 currency pairs rather than reliance on a single outlier
+              (largest win: +217.2 pips on GBPAUD Sell; largest loss: -26.2 pips on CHFJPY Sell).
+            </p>
+            <p>
+              Six of the 31 closed positions were initiated in October and resolved in November.
+              Four positions were exited near breakeven (+0.8 to +8.7 pips) and two losses were
+              capped at -3.4 and -26.2 pips following structural order-flow shifts. For continuous
+              volume-flow monitoring and risk adjustments on active levels, see{" "}
+              <a href="/collaboration" class="text-accent hover:underline">
+                Active Level Management (ALM)
+              </a>.
+            </p>
+          </div>
+        </div>
+
+        <!-- TAB 2: OCTOBER 2026 -->
+        <div id="panel-oct-2026" data-month-panel="oct-2026" class="hidden space-y-6">
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div class="border-border rounded-lg border p-4">
+              <p class="text-xs opacity-65">Closed Trades</p>
+              <p class="mt-1 text-xl font-bold">41</p>
+              <p class="mt-0.5 text-xs opacity-65">37W (90.2%) / 4L (9.8%)</p>
+            </div>
+            <div class="border-border rounded-lg border p-4">
+              <p class="text-xs opacity-65">Net Pips</p>
+              <p class="text-accent mt-1 text-xl font-bold">+1,467.1</p>
+              <p class="mt-0.5 text-xs opacity-65">+1,662.5 win / -195.4 loss</p>
+            </div>
+            <div class="border-border rounded-lg border p-4">
+              <p class="text-xs opacity-65">Avg per Trade</p>
+              <p class="mt-1 text-xl font-bold">+35.8</p>
+              <p class="mt-0.5 text-xs opacity-65">Avg Win +44.9 · Avg Loss -48.9</p>
+            </div>
+            <div class="border-border rounded-lg border p-4">
+              <p class="text-xs opacity-65">Holding Duration</p>
+              <p class="mt-1 text-xl font-bold">6.61 days</p>
+              <p class="mt-0.5 text-xs opacity-65">mean duration</p>
+            </div>
+          </div>
+
+          <div class="border-border rounded-lg border p-4 text-sm leading-relaxed opacity-80">
+            Aggregate monthly figures only. Granular pair-by-pair and directional breakdowns
+            were introduced into the public reporting format starting November 2026.
+          </div>
+        </div>
+      </section>
+
+      <!-- Methodology & Disclaimer -->
+      <section class="border-border space-y-3 border-t pt-6 text-xs leading-relaxed opacity-70">
+        <p>
+          <strong class="font-semibold">Methodology:</strong> All statistics reflect closed
+          positions recorded by closing date across the 30 monitored FX pairs. Results are
+          reported strictly in pips to remain independent of individual account size, leverage,
+          or position sizing. Open floating positions and pending limit orders are excluded
+          until closed.
+        </p>
+        <p>
+          <strong class="font-semibold">Disclaimer:</strong> Historical performance figures
+          are provided strictly for educational and analytical transparency. Past results do
+          not guarantee future outcomes. Nothing on this page constitutes investment advice,
+          portfolio management, or solicitation.
+        </p>
+      </section>
+    </div>
+  </Main>
+  <Footer />
+</Layout>
+
+<script>
+  function initPerformanceTabs() {
+    const tabs = document.querySelectorAll<HTMLButtonElement>("[data-month-tab]");
+    const panels = document.querySelectorAll<HTMLElement>("[data-month-panel]");
+    if (!tabs.length) return;
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.monthTab;
+
+        tabs.forEach(t => {
+          const isActive = t.dataset.monthTab === target;
+          t.setAttribute("aria-selected", String(isActive));
+          t.classList.toggle("border-accent", isActive);
+          t.classList.toggle("bg-accent", isActive);
+          t.classList.toggle("text-background", isActive);
+          t.classList.toggle("border-border", !isActive);
+          t.classList.toggle("hover:border-accent", !isActive);
+          t.classList.toggle("hover:text-accent", !isActive);
+        });
+
+        panels.forEach(p => {
+          p.classList.toggle("hidden", p.dataset.monthPanel !== target);
+        });
+      });
+    });
+  }
+
+  initPerformanceTabs();
+  document.addEventListener("astro:after-swap", initPerformanceTabs);
+</script>
