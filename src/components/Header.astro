@@ -84,6 +84,11 @@ const isActive = (path: string) => {
             href={getRelativeLocaleUrl(locale, "")}
             class:list={{ "active-nav": isActive("/") }}
           >
+           <li class="col-span-2">
+          <a
+            href={getRelativeLocaleUrl(locale, "")}
+            class:list={{ "active-nav": isActive("/") }}
+          >
             Home
           </a>
         </li>
@@ -105,17 +110,17 @@ const isActive = (path: string) => {
         </li>
         <li class="col-span-2">
           <a
-            href={getRelativeLocaleUrl(locale, "collaboration")}
-            class:list={{ "active-nav": isActive("/collaboration") }}
-          >
-<li class="col-span-2">
-          <a
             href={getRelativeLocaleUrl(locale, "performance")}
             class:list={{ "active-nav": isActive("/performance") }}
           >
             Performance
           </a>
         </li>
+        <li class="col-span-2">
+          <a
+            href={getRelativeLocaleUrl(locale, "collaboration")}
+            class:list={{ "active-nav": isActive("/collaboration") }}
+          >
             Collaboration
           </a>
         </li>
@@ -134,8 +139,7 @@ const isActive = (path: string) => {
           >
             Contact
           </a>
-        </li>
-        {
+        </li>        {
           features.search !== false && (
             <li class="col-span-1 flex items-center justify-center">
               <LinkButton
