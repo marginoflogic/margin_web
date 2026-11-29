@@ -84,11 +84,6 @@ const isActive = (path: string) => {
             href={getRelativeLocaleUrl(locale, "")}
             class:list={{ "active-nav": isActive("/") }}
           >
-           <li class="col-span-2">
-          <a
-            href={getRelativeLocaleUrl(locale, "")}
-            class:list={{ "active-nav": isActive("/") }}
-          >
             Home
           </a>
         </li>
@@ -139,7 +134,8 @@ const isActive = (path: string) => {
           >
             Contact
           </a>
-        </li>        {
+        </li>
+        {
           features.search !== false && (
             <li class="col-span-1 flex items-center justify-center">
               <LinkButton
