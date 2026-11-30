@@ -8,6 +8,25 @@ export interface IgPost {
 
 export const igPosts: IgPost[] = [
   {
+    date: "29 Nov, 2026",
+    image: "/ig/26-11-29.png",
+    url: "https://www.instagram.com/p/DgVTRGrJODQ/",
+    preview:"Indicators cannot predict where price moves next.",
+    moreText: `A large portion of retail traders rely on standard technical indicators such as RSI, MACD, and moving averages to decide when to enter the market. These tools are easy to add to any chart and give the impression of an objective system. In live market conditions, however, relying on standard indicators is a primary mechanical reason why retail accounts struggle to stay profitable.
+
+The limitation is purely mathematical. Every standard chart indicator is a formula calculated exclusively from past price data. An indicator cannot measure new institutional orders entering the order book right now, nor can it detect where large banks plan to execute next. Price has to move first, and only after that movement completes does the indicator recalculate and display a signal.
+
+This built-in delay creates a structural disadvantage. By the time moving averages cross or RSI leaves an extreme zone, a large part of the actual price move is already over. Retail traders entering on these delayed signals frequently buy near the top of a move or sell near the bottom. At that exact moment, institutional desks that entered earlier based on real volume and liquidity are often closing their positions into the late retail orders.
+
+Adding more indicators or changing formula settings does not solve the delay, because every setting still calculates past prices. Professional execution removes lagging formulas and focuses directly on what actually moves markets: institutional volume, liquidity pools, and predefined structural price levels.
+
+Building consistent, publicly documented trading statistics requires acting on real market mechanics rather than delayed calculations.
+
+Replacing cluttered indicator charts with clear volume-based levels and active position management turns random entries into a structured, repeatable process.
+
+`,
+  },
+  {
     date: "28 Nov, 2026",
     image: "/ig/2026-11-28.png",
     url: "https://www.instagram.com/p/DgSk-o3pvyg/",
