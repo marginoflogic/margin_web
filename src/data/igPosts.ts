@@ -8,6 +8,37 @@ export interface IgPost {
 
 export const igPosts: IgPost[] = [
   {
+    date: "30 Nov, 2026",
+    image: "/ig/26-11-30.png",
+    url: "https://www.instagram.com/p/DgYBI5wpKti/",
+    preview:"Evaluation of 11/2026 trades.",
+    moreText: `November has effectively come to an end, and in terms of results, it was very interesting.
+
+I managed to close 31 positions, 29 of which were profitable. Thanks to active position management, a success rate of 93.5% was achieved, which was +3.3% better compared to October.
+
+The statistics for November are as follows:
+
+⦁ Total Closed Trades = 31 (+2,487.6 pips)
+
+⦁ Winning Trades = 29 (93.5%**) =+2,458.0 pips
+
+⦁ Losing Trades= 2 (6.5%) = -29.6 pips
+
+⦁ Average pips per trade = +79.3 pips
+
+⦁ Average trade duration = 7,07 days
+
+**Includes an exit at breakeven (+/- 3 pips)—this implies active position management.
+
+I hope you also had success with profitable trades during November.
+
+In any case, a very interesting event awaits us before the end of the year: the quadruple quarterly expiration, which is always a major event in the market.
+
+If you are interested in more of our analyses or other activities, you can check out our website.
+
+`,
+  },
+  {
     date: "29 Nov, 2026",
     image: "/ig/26-11-29.png",
     url: "https://www.instagram.com/p/DgVTRGrJODQ/",
