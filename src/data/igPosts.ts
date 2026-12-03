@@ -8,6 +8,25 @@ export interface IgPost {
 
 export const igPosts: IgPost[] = [
   {
+    date: "02 Dec, 2026",
+    image: "/ig/26-12-02.png",
+    url: "https://www.instagram.com/p/Dgc-aQaJr-t/",
+    preview:"Why losing 50% of an account requires a 100% gain.",
+    moreText: `Most retail traders focus heavily on how much profit a strategy can make, while overlooking the basic math of account losses. In trading, losses and gains are not symmetrical. Every time an account loses money, the remaining capital base shrinks, making it mathematically harder to return to the starting balance.
+
+The numbers are simple and exact. A 10% drawdown requires an 11.1% gain to break even. A 20% drawdown requires a 25% return. Once an account drops by 50%, it must double—generating a 100% return—just to reach zero profit. If a losing streak pushes a drawdown to 80%, the account needs a 400% gain simply to recover the original capital.
+
+This mathematical asymmetry explains why a large percentage of retail accounts never recover after a single bad month. When traders use oversized positions, enter low-volume setups, or leave open trades unmanaged, a few consecutive losses quickly create a deep drawdown. Attempting to recover that capital by increasing position size only accelerates the drop, because each new loss removes a larger share of the remaining balance.
+
+Institutional desks and structured trading systems treat capital preservation as the primary mathematical requirement. Keeping individual risk small, filtering for clear price levels backed by real volume, and actively managing open positions keeps drawdowns shallow. When losses remain small, recovery stays mathematically simple and achievable through normal execution.
+
+Publicly documented, consistent trading statistics are not built by targeting massive single-trade returns.
+
+They are built by respecting the math of drawdown, limiting losses early, and protecting the capital base across every market cycle.
+
+`,
+  },
+  {
     date: "30 Nov, 2026",
     image: "/ig/26-11-30.png",
     url: "https://www.instagram.com/p/DgYBI5wpKti/",
