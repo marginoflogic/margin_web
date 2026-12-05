@@ -7,6 +7,24 @@ export interface IgPost {
 }
 
 export const igPosts: IgPost[] = [
+   {
+    date: "05 Dec, 2026",
+    image: "/ig/26-12-05.png",
+    url: "https://www.instagram.com/p/DgjWc3Rp_JT/",
+    preview:"Why 5% bond yields move forex, gold, and crypto together.",
+    moreText: `Many market participants analyze forex pairs, gold, and cryptocurrencies as completely separate instruments. In live market conditions, however, sharp directional moves frequently happen across all three markets at the exact same time. The mechanical driver behind this synchronization is the government bond market.
+
+The 10-year US Treasury yield serves as the global benchmark for pricing financial assets. When this yield rises above 5%, the cost of capital increases across the entire financial system. Large institutional funds, pension managers, and banks continuously compare the return of holding government debt against the risk of holding volatile assets.
+
+When bond yields jump, institutional capital reallocates. In crypto markets, Bitcoin and altcoins depend heavily on surplus dollar liquidity. As funds shift capital toward higher-yielding debt, buying volume in digital assets contracts and prices face downward pressure. In commodities, gold pays no yield or interest. Rising bond yields increase the opportunity cost of holding gold, creating selling pressure unless investors are actively pricing in government debt risk.
+
+In the foreign exchange market, the reaction of the US dollar depends on the source of the capital buying those bonds. If foreign institutions convert euros, yen, or pounds into dollars to buy US debt, demand for the dollar rises. If the bond buying comes purely from internal US cash rotation—or if high yields reflect concern over public debt—the dollar can weaken even while yields stay elevated.
+
+Consistent trading across any asset class requires understanding where institutional liquidity is flowing.
+
+Monitoring structural price levels backed by real volume—rather than reacting to isolated chart patterns—keeps execution aligned with global capital flows.
+`,
+  },
   {
     date: "02 Dec, 2026",
     image: "/ig/26-12-02.png",
