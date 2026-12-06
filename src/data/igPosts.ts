@@ -8,6 +8,24 @@ export interface IgPost {
 
 export const igPosts: IgPost[] = [
    {
+    date: "06 Dec, 2026",
+    image: "/ig/26-12-06.png",
+    url: "https://www.instagram.com/p/DgmRq9WJJfC/",
+    preview:"Price levels come from history, but trade results come from the present.",
+    moreText: `Across foreign exchange, commodities, and cryptocurrencies, structural price levels are constructed using the exact same mechanics. Market participants identify areas of high historical volume, liquidity concentrations, and prior price rejections. Regardless of the instrument, however, everything visible on a chart prior to trade execution shares one defining trait: it is already history.
+
+The moment a position is opened, the environment changes completely. Execution moves out of closed historical data and into the unfolding present. At that point, price is no longer governed by what happened yesterday or last month, but by new orders entering the order book in real time.
+
+Independent traders are not market makers. They do not set spreads, absorb institutional blocks, or dictate where liquidity moves next. Because of this structural reality, no historical level—no matter how clear the volume profile or past reaction—can guarantee whether the market will react, how strongly it will move, or whether incoming volume will push straight through it.
+
+This distinction separates entry analysis from actual trade execution. A well-defined level serves a specific, limited purpose: it provides an objective reference point for entering the market and calculating initial risk. It does not manage the trade.
+
+Final performance depends on what happens after the position is live.
+
+Monitoring how price behaves at the level, protecting capital when structure holds, adjusting stop-loss levels based on live market mechanics, or closing early when incoming order flow invalidates the setup are the factors that determine consistency.
+`,
+  },
+   {
     date: "05 Dec, 2026",
     image: "/ig/26-12-05.png",
     url: "https://www.instagram.com/p/DgjWc3Rp_JT/",
