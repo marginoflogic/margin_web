@@ -8,6 +8,24 @@ export interface IgPost {
 
 export const igPosts: IgPost[] = [
    {
+    date: "09 Dec, 2026",
+    image: "/ig/26-12-09.png",
+    url: "https://www.instagram.com/p/DgvR4Jspb3M/",
+    preview:"High trading frequency turns a profitable strategy into a losing account.",
+    moreText: `Many retail accounts do not lose money because their directional analysis is completely wrong. They lose money because their trading frequency destroys the mathematical expectancy of the system. Every time an order is executed in forex, commodities, or crypto, the account pays an immediate cost through the bid-ask spread, broker commissions, and execution slippage.
+
+On a single transaction, these fees look insignificant. Over a month of high-frequency clicking, however, transaction costs become a dominant variable. Taking forty or fifty trades per week on short timeframes means the market must move significantly just to cover execution overhead before any net profit is generated.
+
+The math is strictly structural. On lower timeframes, average price targets are much smaller than on daily or weekly structures, yet the spread and commission remain largely fixed. As a result, execution costs eat up a massive percentage of every winning trade while expanding the size of every losing trade. Even a mechanically sound setup with a slight statistical edge turns into a net-negative process when traded too frequently.
+
+In this scenario, capital does not transfer to institutional traders with superior forecasts. It flows mechanically to brokers, exchanges, and liquidity providers collecting volume-based fees.
+
+Institutional execution treats transaction costs as a core performance metric.
+
+Filtering for selective entries on higher-value volume structures lowers total fee drag and allows positive statistical expectancy to materialize over time.
+`,
+  },
+   {
     date: "06 Dec, 2026",
     image: "/ig/26-12-06.png",
     url: "https://www.instagram.com/p/DgmRq9WJJfC/",
