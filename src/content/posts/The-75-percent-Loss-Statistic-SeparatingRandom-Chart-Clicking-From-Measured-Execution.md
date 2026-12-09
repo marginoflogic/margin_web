@@ -16,7 +16,7 @@ A second major factor is evaluating performance based on single-trade outcomes. 
 
 <div class="w-full md:w-2/3 mx-auto">
 
-![Random Clicking vs. Measured Execution — Structural Factors Separating Losing Retail Accounts From Consistent Performance](../../assets/images/random-clicking-vs-measured-execution.jpg)
+![Random Clicking vs. Measured Execution — Structural Factors Separating Losing Retail Accounts From Consistent Performance](../../assets/images/random-clicking-vs-measured-execution.jpeg)
 
 </div>
 
