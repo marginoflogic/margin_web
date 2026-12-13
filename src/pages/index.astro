@@ -70,12 +70,12 @@ const upcomingEvents = marketEvents.slice(0, 3);
         <!-- Kompaktný náhľad kalendára -->
         <section id="market-calendar-preview" class="border-border mb-6 border-b pb-5">
           <div class="mb-3 flex items-baseline justify-between gap-2">
-            <h2 class="text-lg font-semibold tracking-wide">
+            <h2 class="text-2xl font-semibold tracking-wide">
               Market Calendar
             </h2>
             <a
               href={getRelativeLocaleUrl(locale, "calendar")}
-              class="text-accent text-xs font-medium hover:underline"
+              class="text-accent shrink-0 text-xs font-medium hover:underline"
             >
               Full Calendar &rarr;
             </a>
@@ -83,15 +83,10 @@ const upcomingEvents = marketEvents.slice(0, 3);
           <ul class="space-y-2 text-xs">
             {
               upcomingEvents.map(event => (
-                <li class="flex items-baseline justify-between gap-2">
-                  <div class="min-w-0 flex-1 truncate">
-                    <span class="font-mono opacity-65">{event.date}</span>
-                    <span class="mx-1.5 opacity-40">&middot;</span>
-                    <span class="font-medium">{event.title}</span>
-                  </div>
-                  <span class="border-border shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] tracking-wider opacity-80">
-                    {event.category}
-                  </span>
+                <li class="truncate">
+                  <span class="font-mono opacity-65">{event.date}</span>
+                  <span class="mx-1.5 opacity-40">&middot;</span>
+                  <span class="font-medium">{event.title}</span>
                 </li>
               ))
             }
