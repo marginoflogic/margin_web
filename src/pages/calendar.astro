@@ -29,19 +29,23 @@ import { marketEvents } from "@/data/marketEvents";
             </thead>
             <tbody class="divide-border divide-y">
               {
-                marketEvents.map(event => (
-                  <tr>
-                    <td class="whitespace-nowrap px-4 py-3.5 align-top font-mono text-xs opacity-80">
-                      {event.date}
-                    </td>
-                    <td class="px-4 py-3.5 align-top font-medium whitespace-nowrap">
-                      {event.title}
-                    </td>
-                    <td class="px-4 py-3.5 align-top text-xs leading-relaxed opacity-85">
-                      {event.impact}
-                    </td>
-                  </tr>
-                ))
+                marketEvents.map((event, index) => {
+                  const showDate =
+                    index === 0 || marketEvents[index - 1].date !== event.date;
+                  return (
+                    <tr>
+                      <td class="whitespace-nowrap px-4 py-3.5 align-top font-mono text-xs opacity-80">
+                        {showDate ? event.date : ""}
+                      </td>
+                      <td class="whitespace-nowrap px-4 py-3.5 align-top font-medium">
+                        {event.title}
+                      </td>
+                      <td class="px-4 py-3.5 align-top text-xs leading-relaxed opacity-85">
+                        {event.impact}
+                      </td>
+                    </tr>
+                  );
+                })
               }
             </tbody>
           </table>
@@ -50,23 +54,27 @@ import { marketEvents } from "@/data/marketEvents";
 
       <!-- Sekcia 2: Automatizovaný makro kalendár (TradingView Critical G8) -->
       <section>
-        <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 class="text-lg font-semibold tracking-wide">
-            Critical Macro Releases (G8)
-          </h2>
-          <p class="text-xs opacity-65">
-            Right columns: Forecast (left) / Previous (right)
-          </p>
-        </div>
-        <div
-          class="border-border overflow-hidden rounded-md border"
-          style="height: 460px;"
-        >
-          <div
-            id="tv-calendar-container"
-            class="tradingview-widget-container h-full w-full"
-          >
-            <div class="tradingview-widget-container__widget h-full w-full">
+        <h2 class="mb-4 text-lg font-semibold tracking-wide">
+          Critical Macro Releases (G8)
+        </h2>
+        <div class="border-border overflow-hidden rounded-md border">
+          <!-- Vlastná hlavička nad TradingView widgetom -->
+          <div class="border-border flex items-center border-b-2 bg-white/5 px-4 py-3 text-xs font-semibold tracking-wider uppercase">
+            <div class="w-44 shrink-0">Time / Country</div>
+            <div class="min-w-0 flex-1">Event</div>
+            <div class="hidden w-28 shrink-0 text-right sm:block">Forecast</div>
+            <div class="hidden w-24 shrink-0 text-right sm:block">Previous</div>
+          </div>
+
+          <!-- Orezaný TradingView kontajner (skrytá horná lišta s vlajkami) -->
+          <div class="overflow-hidden" style="height: 460px;">
+            <div
+              id="tv-calendar-container"
+              class="tradingview-widget-container w-full"
+              style="margin-top: -44px; height: calc(100% + 44px);"
+            >
+              <div class="tradingview-widget-container__widget h-full w-full">
+              </div>
             </div>
           </div>
         </div>
