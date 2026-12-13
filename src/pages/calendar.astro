@@ -34,13 +34,13 @@ import { marketEvents, macroEvents } from "@/data/marketEvents";
                     index === 0 || marketEvents[index - 1].date !== event.date;
                   return (
                     <tr class={index > 0 && showDate ? "border-border border-t" : ""}>
-                      <td class="whitespace-nowrap px-4 py-3.5 align-top font-mono text-xs opacity-80">
+                      <td class="whitespace-nowrap px-4 py-4 align-top font-mono text-sm opacity-80">
                         {showDate ? event.date : ""}
                       </td>
-                      <td class="whitespace-nowrap px-4 py-3.5 align-top font-medium">
+                      <td class="whitespace-nowrap px-4 py-4 align-top text-sm font-medium">
                         {event.title}
                       </td>
-                      <td class="px-4 py-3.5 align-top text-xs leading-relaxed opacity-85">
+                      <td class="px-4 py-4 align-top text-sm leading-relaxed opacity-85">
                         {event.impact}
                       </td>
                     </tr>
@@ -76,22 +76,28 @@ import { marketEvents, macroEvents } from "@/data/marketEvents";
                     index === 0 || macroEvents[index - 1].date !== item.date;
                   return (
                     <tr class={index > 0 && showDate ? "border-border border-t" : ""}>
-                      <td class="whitespace-nowrap px-4 py-3 font-mono text-xs opacity-80">
+                      <td class="whitespace-nowrap px-4 py-3.5 font-mono text-sm opacity-80">
                         {showDate ? item.date : ""}
                       </td>
-                      <td class="whitespace-nowrap px-4 py-3 font-mono text-xs opacity-75">
+                      <td class="whitespace-nowrap px-4 py-3.5 font-mono text-sm opacity-75">
                         {item.time}
                       </td>
-                      <td class="whitespace-nowrap px-4 py-3 font-mono text-xs font-semibold">
+                      <td class="whitespace-nowrap px-4 py-3.5 font-mono text-sm font-semibold">
                         {item.currency}
                       </td>
-                      <td class="px-4 py-3 font-medium">
-                        {item.event}
+                      <td class="px-4 py-3.5 text-sm font-medium">
+                        <div class="flex items-center gap-2.5">
+                          <span
+                            class="inline-block size-2 shrink-0 rounded-full bg-red-500"
+                            aria-hidden="true"
+                          />
+                          <span>{item.event}</span>
+                        </div>
                       </td>
-                      <td class="whitespace-nowrap px-4 py-3 text-right font-mono text-xs opacity-85">
+                      <td class="whitespace-nowrap px-4 py-3.5 text-right font-mono text-sm opacity-85">
                         {item.forecast}
                       </td>
-                      <td class="whitespace-nowrap px-4 py-3 text-right font-mono text-xs opacity-75">
+                      <td class="whitespace-nowrap px-4 py-3.5 text-right font-mono text-sm opacity-75">
                         {item.previous}
                       </td>
                     </tr>
