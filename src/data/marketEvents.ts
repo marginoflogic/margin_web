@@ -7,26 +7,38 @@ export interface MarketEvent {
 export const marketEvents: MarketEvent[] = [
   {
     date: "Dec 17",
-    title: "ECB & BoE Rate Decisions",
+    title: "ECB Rate Decision",
     impact:
-      "Immediate repricing of EUR and GBP yield curves. Expect liquidity withdrawal ahead of the release, followed by spread expansion and directional repricing across major FX pairs and European indices.",
+      "Liquidity pulls back ahead of the announcement, widening spreads. Upon release, repricing of EUR interest rate expectations frequently triggers sharp liquidity sweeps of nearby highs and lows before establishing a directional move.",
+  },
+  {
+    date: "Dec 17",
+    title: "BoE Rate Decision",
+    impact:
+      "Thin order books ahead of the rate statement increase slippage risk. GBP pairs often produce rapid two-way spikes that clear resting stop orders before settling into new intraday volume levels.",
   },
   {
     date: "Dec 18",
-    title: "BoJ Rate Decision & Quadruple Witching",
+    title: "BoJ Rate Decision",
     impact:
-      "JPY carry-trade repricing coincides with quarterly stock/index options and futures expiration. During the session, dealer hedging often pins price near major strike levels; once contracts expire, gamma unpinning frequently triggers sharp directional moves in the following sessions.",
+      "Shifts in Japanese yield expectations directly affect global carry trades. Expect sudden volatility bursts across JPY pairs with spillover into US yields and equity indices during the Asian and early London sessions.",
+  },
+  {
+    date: "Dec 18",
+    title: "Quadruple Witching (Quarterly OPEX)",
+    impact:
+      "Simultaneous expiration of stock and index options and futures. During the session, dealer hedging often pins price near major strike levels; once contracts expire, price is released and frequently initiates strong directional moves in the following sessions.",
   },
   {
     date: "Dec 24–25",
     title: "Major Market Holidays (US / EU / UK)",
     impact:
-      "Institutional desks are closed. Order books thin out significantly, causing wider spreads, erratic price gaps on low volume, and elevated slippage risk.",
+      "Primary institutional liquidity providers are offline. Thin order books lead to widened spreads, erratic price gaps on minimal volume, and unreliable breakouts of technical levels.",
   },
   {
     date: "Dec 31",
-    title: "Quarter-End & Year-End Rebalancing",
+    title: "Month-End, Quarter-End & Year-End Rebalancing",
     impact:
-      "Mechanical portfolio fixing by pension funds and asset managers into the London and NY close. Flows are driven by allocation targets rather than fundamentals, often producing abrupt, temporary moves that mean-revert in early January.",
+      "Large funds mechanically adjust allocations into the 16:00 London close to match target weights. This generates abrupt flows and liquidity sweeps, while closing out old monthly volume barriers and setting the stage for new volume structures in January.",
   },
 ];
