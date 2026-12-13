@@ -27,13 +27,13 @@ import { marketEvents } from "@/data/marketEvents";
                 <th class="px-4 py-3 font-semibold">Market Mechanics &amp; Impact</th>
               </tr>
             </thead>
-            <tbody class="divide-border divide-y">
+            <tbody>
               {
                 marketEvents.map((event, index) => {
                   const showDate =
                     index === 0 || marketEvents[index - 1].date !== event.date;
                   return (
-                    <tr>
+                    <tr class={index > 0 && showDate ? "border-border border-t" : ""}>
                       <td class="whitespace-nowrap px-4 py-3.5 align-top font-mono text-xs opacity-80">
                         {showDate ? event.date : ""}
                       </td>
@@ -58,12 +58,12 @@ import { marketEvents } from "@/data/marketEvents";
           Critical Macro Releases (G8)
         </h2>
         <div class="border-border overflow-hidden rounded-md border">
-          <!-- Vlastná hlavička nad TradingView widgetom -->
+          <!-- Vlastná hlavička zarovnaná so stĺpcami TradingView widgetu -->
           <div class="border-border flex items-center border-b-2 bg-white/5 px-4 py-3 text-xs font-semibold tracking-wider uppercase">
-            <div class="w-44 shrink-0">Time / Country</div>
+            <div class="w-64 shrink-0">Time / Country</div>
             <div class="min-w-0 flex-1">Event</div>
-            <div class="hidden w-28 shrink-0 text-right sm:block">Forecast</div>
-            <div class="hidden w-24 shrink-0 text-right sm:block">Previous</div>
+            <div class="hidden w-24 shrink-0 text-right sm:block">Forecast</div>
+            <div class="hidden w-40 shrink-0 text-right sm:block">Previous</div>
           </div>
 
           <!-- Orezaný TradingView kontajner (skrytá horná lišta s vlajkami) -->
