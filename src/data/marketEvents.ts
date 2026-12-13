@@ -2,6 +2,7 @@ export interface MarketEvent {
   date: string;
   title: string;
   impact: string;
+  featured?: boolean;
 }
 
 export interface MacroEvent {
@@ -19,6 +20,7 @@ export const marketEvents: MarketEvent[] = [
     title: "ECB Rate Decision",
     impact:
       "Before the announcement, big players pull their orders off the market, making spreads wider. Once the rate is released, price often spikes sharply in both directions to trigger stop losses around recent highs and lows before choosing a real direction on EUR pairs.",
+    featured: true,
   },
   {
     date: "Dec 17",
@@ -37,6 +39,7 @@ export const marketEvents: MarketEvent[] = [
     title: "Quadruple Witching (Quarterly OPEX)",
     impact:
       "Four times a year, major stock and index options and futures expire on the same day. During the session, large players hedge their positions, which often keeps price stuck near major price levels. Once the contracts expire, that pressure disappears and price frequently starts a strong directional move in the following days.",
+    featured: true,
   },
   {
     date: "Dec 24–25",
@@ -49,6 +52,7 @@ export const marketEvents: MarketEvent[] = [
     title: "Month-End Rebalancing",
     impact:
       "At the end of every month, large funds adjust their currency positions around the 16:00 London close to match their target balances. This creates sudden bursts of buying or selling that ignore normal chart patterns, sweeps nearby stop losses, and closes out old monthly volume barriers as new ones begin to form.",
+    featured: true,
   },
   {
     date: "Dec 31",
