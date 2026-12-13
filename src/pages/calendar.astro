@@ -10,38 +10,34 @@ import { marketEvents } from "@/data/marketEvents";
   <Header />
   <Main
     pageTitle="Market Calendar"
-    pageDesc="High-impact macroeconomic releases and structural liquidity events across major markets."
+    pageDesc="Cross-market structural liquidity events and critical macroeconomic releases."
   >
     <div class="space-y-12">
-      <!-- Sekcia 1: Vlastné štrukturálne a likviditné udalosti -->
+      <!-- Sekcia 1: Celotrhové štrukturálne a likviditné udalosti -->
       <section>
         <h2 class="mb-4 text-lg font-semibold tracking-wide">
-          Key Structural &amp; Liquidity Events
+          Cross-Market Structural &amp; Liquidity Events
         </h2>
         <div class="border-border overflow-x-auto rounded-md border">
           <table class="w-full text-left text-sm">
-            <thead class="border-border border-b text-xs uppercase opacity-70">
+            <thead class="border-border border-b-2 bg-white/5 text-xs tracking-wider uppercase">
               <tr>
                 <th class="px-4 py-3 font-semibold">Date</th>
                 <th class="px-4 py-3 font-semibold">Event</th>
-                <th class="px-4 py-3 font-semibold">Type</th>
-                <th class="px-4 py-3 font-semibold">Market Focus</th>
+                <th class="px-4 py-3 font-semibold">Market Mechanics &amp; Impact</th>
               </tr>
             </thead>
             <tbody class="divide-border divide-y">
               {
                 marketEvents.map(event => (
                   <tr>
-                    <td class="whitespace-nowrap px-4 py-3 font-mono text-xs opacity-80">
+                    <td class="whitespace-nowrap px-4 py-3.5 align-top font-mono text-xs opacity-80">
                       {event.date}
                     </td>
-                    <td class="px-4 py-3 font-medium">{event.title}</td>
-                    <td class="whitespace-nowrap px-4 py-3">
-                      <span class="border-border rounded border px-1.5 py-0.5 font-mono text-[11px] tracking-wider opacity-85">
-                        {event.category}
-                      </span>
+                    <td class="px-4 py-3.5 align-top font-medium whitespace-nowrap">
+                      {event.title}
                     </td>
-                    <td class="px-4 py-3 text-xs leading-relaxed opacity-85">
+                    <td class="px-4 py-3.5 align-top text-xs leading-relaxed opacity-85">
                       {event.impact}
                     </td>
                   </tr>
@@ -52,14 +48,19 @@ import { marketEvents } from "@/data/marketEvents";
         </div>
       </section>
 
-      <!-- Sekcia 2: Automatizovaný makro kalendár (TradingView High-Impact G8) -->
+      <!-- Sekcia 2: Automatizovaný makro kalendár (TradingView Critical G8) -->
       <section>
-        <h2 class="mb-4 text-lg font-semibold tracking-wide">
-          High-Impact Macro Releases (G8)
-        </h2>
+        <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-lg font-semibold tracking-wide">
+            Critical Macro Releases (G8)
+          </h2>
+          <p class="text-xs opacity-65">
+            Right columns: Forecast (left) / Previous (right)
+          </p>
+        </div>
         <div
           class="border-border overflow-hidden rounded-md border"
-          style="height: 620px;"
+          style="height: 460px;"
         >
           <div
             id="tv-calendar-container"
