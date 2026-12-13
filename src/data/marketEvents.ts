@@ -4,41 +4,137 @@ export interface MarketEvent {
   impact: string;
 }
 
+export interface MacroEvent {
+  date: string;
+  time: string;
+  currency: "USD" | "EUR" | "GBP" | "JPY" | "CHF" | "CAD" | "AUD" | "NZD";
+  event: string;
+  forecast: string;
+  previous: string;
+}
+
 export const marketEvents: MarketEvent[] = [
   {
     date: "Dec 17",
     title: "ECB Rate Decision",
     impact:
-      "Liquidity pulls back ahead of the announcement, widening spreads. Upon release, repricing of EUR interest rate expectations frequently triggers sharp liquidity sweeps of nearby highs and lows before establishing a directional move.",
+      "Before the announcement, big players pull their orders off the market, making spreads wider. Once the rate is released, price often spikes sharply in both directions to trigger stop losses around recent highs and lows before choosing a real direction on EUR pairs.",
   },
   {
     date: "Dec 17",
     title: "BoE Rate Decision",
     impact:
-      "Thin order books ahead of the rate statement increase slippage risk. GBP pairs often produce rapid two-way spikes that clear resting stop orders before settling into new intraday volume levels.",
+      "Fewer orders on the books right before the release mean higher slippage risk. GBP pairs frequently make fast, erratic swings that clear out nearby stop orders before settling into new intraday volume levels.",
   },
   {
     date: "Dec 18",
     title: "BoJ Rate Decision",
     impact:
-      "Shifts in Japanese yield expectations directly affect global carry trades. Expect sudden volatility bursts across JPY pairs with spillover into US yields and equity indices during the Asian and early London sessions.",
+      "Changes in Japanese interest rates directly affect how much money flows into or out of the yen. Expect sudden, sharp price moves across all JPY pairs during the Asian and early London sessions, often spilling over into stock indices.",
   },
   {
     date: "Dec 18",
     title: "Quadruple Witching (Quarterly OPEX)",
     impact:
-      "Simultaneous expiration of stock and index options and futures. During the session, dealer hedging often pins price near major strike levels; once contracts expire, price is released and frequently initiates strong directional moves in the following sessions.",
+      "Four times a year, major stock and index options and futures expire on the same day. During the session, large players hedge their positions, which often keeps price stuck near major price levels. Once the contracts expire, that pressure disappears and price frequently starts a strong directional move in the following days.",
   },
   {
     date: "Dec 24–25",
     title: "Major Market Holidays (US / EU / UK)",
     impact:
-      "Primary institutional liquidity providers are offline. Thin order books lead to widened spreads, erratic price gaps on minimal volume, and unreliable breakouts of technical levels.",
+      "Major banks and funds are closed. With very little money moving through forex, spreads get wide, price can jump unpredictably on low volume, and normal chart breakouts often fail.",
   },
   {
     date: "Dec 31",
-    title: "Month-End, Quarter-End & Year-End Rebalancing",
+    title: "Month-End Rebalancing",
     impact:
-      "Large funds mechanically adjust allocations into the 16:00 London close to match target weights. This generates abrupt flows and liquidity sweeps, while closing out old monthly volume barriers and setting the stage for new volume structures in January.",
+      "At the end of every month, large funds adjust their currency positions around the 16:00 London close to match their target balances. This creates sudden bursts of buying or selling that ignore normal chart patterns, sweeps nearby stop losses, and closes out old monthly volume barriers as new ones begin to form.",
+  },
+  {
+    date: "Dec 31",
+    title: "Quarter-End Rebalancing",
+    impact:
+      "Every three months, large pension and investment funds shift bigger amounts of money between stocks, bonds, and currencies. At the same time, banks reduce their open positions, which temporarily reduces liquidity in forex and makes price swings sharper than on a regular month-end.",
+  },
+  {
+    date: "Dec 31",
+    title: "Year-End Closing & Tax Flows",
+    impact:
+      "Many funds close losing trades for tax purposes and lock in their yearly results, leaving forex with the lowest trading volume of the year. Price moves in late December are often temporary; once January starts and big funds put fresh money back to work, these moves frequently reverse.",
+  },
+];
+
+export const macroEvents: MacroEvent[] = [
+  {
+    date: "Dec 14",
+    time: "14:30",
+    currency: "CAD",
+    event: "CPI Inflation (YoY)",
+    forecast: "2.6%",
+    previous: "3.1%",
+  },
+  {
+    date: "Dec 15",
+    time: "08:00",
+    currency: "GBP",
+    event: "Unemployment Rate",
+    forecast: "4.6%",
+    previous: "4.6%",
+  },
+  {
+    date: "Dec 16",
+    time: "08:00",
+    currency: "GBP",
+    event: "CPI Inflation (YoY)",
+    forecast: "2.9%",
+    previous: "2.8%",
+  },
+  {
+    date: "Dec 16",
+    time: "14:30",
+    currency: "USD",
+    event: "Core Retail Sales (MoM)",
+    forecast: "0.3%",
+    previous: "0.4%",
+  },
+  {
+    date: "Dec 17",
+    time: "13:00",
+    currency: "GBP",
+    event: "BoE Interest Rate Decision",
+    forecast: "—",
+    previous: "—",
+  },
+  {
+    date: "Dec 17",
+    time: "14:15",
+    currency: "EUR",
+    event: "ECB Interest Rate Decision",
+    forecast: "—",
+    previous: "—",
+  },
+  {
+    date: "Dec 18",
+    time: "04:00",
+    currency: "JPY",
+    event: "BoJ Interest Rate Decision",
+    forecast: "—",
+    previous: "—",
+  },
+  {
+    date: "Dec 18",
+    time: "14:30",
+    currency: "USD",
+    event: "Core PCE Price Index (MoM)",
+    forecast: "—",
+    previous: "—",
+  },
+  {
+    date: "Dec 23",
+    time: "14:30",
+    currency: "CAD",
+    event: "GDP (MoM)",
+    forecast: "—",
+    previous: "—",
   },
 ];
