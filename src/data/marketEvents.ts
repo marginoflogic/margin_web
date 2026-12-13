@@ -1,33 +1,32 @@
 export interface MarketEvent {
   date: string;
   title: string;
-  category: "MACRO" | "OPEX" | "AUCTION" | "LIQUIDITY";
   impact: string;
 }
 
 export const marketEvents: MarketEvent[] = [
   {
-    date: "17 Dec",
+    date: "Dec 17",
     title: "ECB & BoE Rate Decisions",
-    category: "MACRO",
-    impact: "EUR & GBP yield curve repricing, volatility expansion across major pairs.",
+    impact:
+      "Immediate repricing of EUR and GBP yield curves. Expect liquidity withdrawal ahead of the release, followed by spread expansion and directional repricing across major FX pairs and European indices.",
   },
   {
-    date: "18 Dec",
+    date: "Dec 18",
     title: "BoJ Rate Decision & Quadruple Witching",
-    category: "OPEX",
-    impact: "JPY carry-trade flows combined with quarterly equity/index options expiration.",
+    impact:
+      "JPY carry-trade repricing coincides with quarterly stock/index options and futures expiration. During the session, dealer hedging often pins price near major strike levels; once contracts expire, gamma unpinning frequently triggers sharp directional moves in the following sessions.",
   },
   {
-    date: "24–25 Dec",
+    date: "Dec 24–25",
     title: "Major Market Holidays (US / EU / UK)",
-    category: "LIQUIDITY",
-    impact: "Thin order books, widened spreads, elevated slippage risk.",
+    impact:
+      "Institutional desks are closed. Order books thin out significantly, causing wider spreads, erratic price gaps on low volume, and elevated slippage risk.",
   },
   {
-    date: "31 Dec",
+    date: "Dec 31",
     title: "Quarter-End & Year-End Rebalancing",
-    category: "LIQUIDITY",
-    impact: "Institutional portfolio fixing flows and window dressing into London/NY close.",
+    impact:
+      "Mechanical portfolio fixing by pension funds and asset managers into the London and NY close. Flows are driven by allocation targets rather than fundamentals, often producing abrupt, temporary moves that mean-revert in early January.",
   },
 ];
