@@ -11,6 +11,7 @@ import { getSortedPosts } from "@/utils/getSortedPosts";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 import { igPosts } from "@/data/igPosts";
+import { marketEvents } from "@/data/marketEvents";
 
 const { posts: postsConfig } = config;
 
@@ -21,6 +22,7 @@ const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
 const homePath = getRelativeLocaleUrl(locale, "");
 const latestIgPosts = igPosts.slice(0, 3);
+const upcomingEvents = marketEvents.slice(0, 3);
 ---
 
 <Layout>
@@ -63,8 +65,40 @@ const latestIgPosts = igPosts.slice(0, 3);
         </div>
       </div>
 
-      <!-- Pravý stĺpec: Instagram Reels feed (1/3 šírky) -->
+      <!-- Pravý stĺpec: Kompaktný Market Calendar + Instagram Reels (1/3 šírky) -->
       <aside class="border-border border-t pt-8 lg:border-t-0 lg:border-s lg:ps-8 lg:pt-0">
+        <!-- Kompaktný náhľad kalendára -->
+        <section id="market-calendar-preview" class="border-border mb-6 border-b pb-5">
+          <div class="mb-3 flex items-baseline justify-between gap-2">
+            <h2 class="text-lg font-semibold tracking-wide">
+              Market Calendar
+            </h2>
+            <a
+              href={getRelativeLocaleUrl(locale, "calendar")}
+              class="text-accent text-xs font-medium hover:underline"
+            >
+              Full Calendar &rarr;
+            </a>
+          </div>
+          <ul class="space-y-2 text-xs">
+            {
+              upcomingEvents.map(event => (
+                <li class="flex items-baseline justify-between gap-2">
+                  <div class="min-w-0 flex-1 truncate">
+                    <span class="font-mono opacity-65">{event.date}</span>
+                    <span class="mx-1.5 opacity-40">&middot;</span>
+                    <span class="font-medium">{event.title}</span>
+                  </div>
+                  <span class="border-border shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] tracking-wider opacity-80">
+                    {event.category}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <!-- Instagram Reels feed -->
         <h2 class="mb-6 text-2xl font-semibold tracking-wide">
           Instagram Reels
         </h2>
