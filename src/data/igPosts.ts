@@ -7,6 +7,25 @@ export interface IgPost {
 }
 
 export const igPosts: IgPost[] = [
+  {
+    date: "15 Dec, 2026",
+    image: "/ig/26-12-15.png",
+    url: "https://www.instagram.com/p/Dg9GB6MpYoZ/",
+    preview:"Triple expiration volume spikes do not signal a new market trend.",
+    moreText: `Four times a year—on the third Friday of March, June, September, and December—financial markets experience a sudden surge in volume and short-term volatility. This Friday, December 18, marks the final triple expiration of the year, when stock index futures, stock index options, and individual stock options all expire simultaneously.
+
+On a price chart, the final hours of expiration week often display sharp directional candles and apparent breakouts beyond established levels. Standard volume bars spike dramatically, giving the visual impression that major institutions are aggressively entering a new trend.
+
+The underlying market mechanics tell a different story. Institutional funds, market makers, and pension managers holding expiring contracts face a strict operational deadline. To maintain market exposure, they must close expiring December contracts and simultaneously open positions in the next quarterly contract—a process known as rolling. At the same time, options dealers unwind the underlying hedges tied to those expiring contracts.
+
+Because these transactions are driven by a calendar deadline rather than a new fundamental view, the resulting volume is largely mechanical. Once the settlement window closes and contract rolling is complete, the artificial pressure disappears. Price frequently stalls or snaps back into the broader volume structure established earlier in the week.
+
+Recognizing calendar-driven volume distortion prevents misreading temporary settlement flows as lasting directional shifts.
+
+Consistent execution requires separating routine institutional rebalancing from genuine capital allocation.
+
+`,
+  },
    {
     date: "12 Dec, 2026",
     image: "/ig/26-12-12.png",
