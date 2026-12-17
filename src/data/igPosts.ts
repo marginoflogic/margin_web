@@ -8,6 +8,40 @@ export interface IgPost {
 
 export const igPosts: IgPost[] = [
   {
+    date: "17 Dec, 2026",
+    image: "/ig/26-12-17.png",
+    url: "https://www.instagram.com/p/DhCu78mpBmR/",
+    preview:"Central banks, triple expiration, and year-end liquidity create false breakouts.",
+    moreText: `During the second half of December, financial markets face a rare structural overlap: major central bank decisions, quarterly triple expiration, and year-end bank balance sheet adjustments. Together, these events thin out institutional order books.
+
+When fewer resting limit orders sit in the market, even routine portfolio rebalancing can push price sharply through obvious highs and lows, creating rapid two-sided swings known as whipsaws.
+
+Identifying a whipsaw relies on objective market mechanics rather than prediction. First, calendar context matters—false breakouts spike sharply around scheduled rate announcements and quarterly derivatives settlement. Second, genuine trends require volume acceptance.
+
+When price breaks an obvious swing level or Value Area edge without rising directional volume, the move lacks institutional backing. Third, an immediate snapback into the prior range—often leaving long wicks and returning toward the Point of Control—confirms a simple liquidity sweep rather than a structural shift.
+
+Avoiding these two-sided traps requires specific execution adjustments. Placing stop-losses directly behind visible swing highs or lows exposes positions to routine liquidity sweeps; stops belong beyond the actual volume structure that invalidates the setup. Waiting for price to hold and build value outside the range filters out the first aggressive spike.
+
+Finally, reducing position size or standing aside during thin settlement windows is a standard risk management tool that preserves capital until normal liquidity returns.
+
+`,
+  },
+   {
+    date: "12 Dec, 2026",
+    image: "/ig/26-12-12.png",
+    url: "https://www.instagram.com/p/Dg2MB7Fpwfe/",
+    preview:"USD hits a volume barrier, EUR waits for the ECB, and Bitcoin loses liquidity.",
+    moreText: `With a "triple expiration" event approaching in the coming week, the US dollar has reached a significant historical volume barrier following several months of sustained growth. After the Federal Reserve raised interest rates to a range of 4.00%–4.25%, the dollar’s ​​strength climbed to a 21-month high. In terms of market mechanics, however, price does not simply collapse on its own from a high-volume area. Instead, it hovers around this significant volume level while institutional participants await a scheduled macro event—one that would justify and absorb a more substantial directional shift.
+
+This exact dynamic is also visible in the EUR/USD pair. The price has moved to within approximately 40 pips of its annual Point of Control (POC), stalling just before making direct contact. Structurally, this pause makes sense: the European Central Bank has yet to release its December policy decision. Without the upcoming ECB rate announcement, the market lacks the liquidity catalyst needed to test the annual POC and trigger a broader repricing.
+
+Meanwhile, Bitcoin reflects the secondary impact of tighter dollar liquidity. Lacking an independent monetary catalyst of its own, the cryptocurrency is reacting directly to a reduction in institutional risk appetite and higher US interest rates. As capital gravitates toward the dollar, buying volume in digital assets initially declines; following a test of lower liquidity near $40,800, Bitcoin remains under pressure in the vicinity of the $48,000 zone.
+
+Macro news does not create market structure—it activates liquidity that has already accumulated around key volume levels.
+Monitoring annual volume nodes, in conjunction with the central bank calendar, ensures that trade execution aligns with institutional capital flows rather than reactive, news-based trading.
+`,
+  },
+  {
     date: "15 Dec, 2026",
     image: "/ig/26-12-15.png",
     url: "https://www.instagram.com/p/Dg9GB6MpYoZ/",
