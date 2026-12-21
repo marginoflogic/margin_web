@@ -3,6 +3,8 @@ import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Main from "@/components/Main.astro";
+
+const email = "MarginOfLogic@protonmail.com";
 ---
 
 <Layout title="Crypto Payment Guide | Margin of Logic">
@@ -75,7 +77,7 @@ import Main from "@/components/Main.astro";
             </p>
             <ul class="mt-3 list-disc space-y-1.5 ps-5 opacity-85">
               <li>
-                <strong>If you already have a crypto exchange account</strong>
+                <strong>If you already have a crypto exchange account</strong>{" "}
                 (e.g., Kraken, Coinbase, Binance): You can buy Litecoin (LTC)
                 directly there and send it from your exchange account.
               </li>
@@ -203,6 +205,24 @@ import Main from "@/components/Main.astro";
           </li>
         </ul>
       </section>
+
+      <!-- Poznámka s červeným bodom pre kontakt -->
+      <div class="flex items-start gap-2.5 px-1 text-sm leading-relaxed opacity-90">
+        <span
+          class="mt-1.5 inline-block size-2 shrink-0 rounded-full bg-red-500"
+          aria-hidden="true"
+        />
+        <p>
+          Still have questions or unsure about any step? Contact us at{" "}
+          <a
+            href={`mailto:${email}`}
+            class="text-accent font-medium hover:underline"
+          >
+            {email}
+          </a>{" "}
+          and we will guide you through it.
+        </p>
+      </div>
 
       <!-- Späť na Collaboration -->
       <div class="border-border border-t pt-6">
