@@ -44,7 +44,7 @@ Private credit funds routinely use leverage to boost returns. They raise capital
 
 During stable economic periods, this model generates steady fee income for banks and high yields for funds. During a broad credit downturn, however, non-bank funds have no direct access to central bank emergency liquidity. If defaults rise across corporate or AI debt, funds face margin calls from their lending banks and must liquidate assets rapidly, transmitting stress back into the core banking system and public markets.
 
-![The 2028 Credit Pipeline: Risk Migration and Circular Funding](/posts/SPNJestd.jpg)
+![The 2028 Credit Pipeline: Risk Migration and Circular Funding](../../assets/images/SPNJestd.jpg)
 
 ## 4. December 2026: The Basel III Endgame Pivot
 
