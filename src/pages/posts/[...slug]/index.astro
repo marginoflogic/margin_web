@@ -14,7 +14,6 @@ import ShareLinks from "./_components/ShareLinks.astro";
 import BackButton from "./_components/BackButton.astro";
 import BackToTopButton from "./_components/BackToTopButton.astro";
 import AdjacentPostNav from "./_components/AdjacentPostNav.astro";
-import PostToc from "./_components/PostToc.astro";
 import PostEnd from "@/custom/PostEnd.astro";
 import config from "@/config";
 
@@ -157,8 +156,7 @@ const ogImage = ogImageUrl
         </div>
 
         <div class="post-body mt-8">
-          <PostToc headings={tocHeadings} />
-          <article
+                 <article
             id="article"
             class:list={[
               "w-full",
