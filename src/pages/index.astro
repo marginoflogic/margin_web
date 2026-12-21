@@ -22,11 +22,6 @@ const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
 const homePath = getRelativeLocaleUrl(locale, "");
 const latestIgPosts = igPosts.slice(0, 3);
-const featuredEvents = marketEvents.filter(event => event.featured);
-const upcomingEvents =
-  featuredEvents.length > 0
-    ? featuredEvents.slice(0, 3)
-    : marketEvents.slice(0, 3);
 ---
 
 <Layout>
@@ -86,14 +81,21 @@ const upcomingEvents =
           </div>
           <ul class="space-y-2 text-xs">
             {
-              upcomingEvents.map(event => (
-                <li class="truncate">
+              marketEvents.map(event => (
+                <li
+                  class="truncate"
+                  data-end-date={event.endDate}
+                  data-featured={event.featured ? "true" : "false"}
+                >
                   <span class="font-mono opacity-65">{event.date}</span>
                   <span class="mx-1.5 opacity-40">&middot;</span>
                   <span class="font-medium">{event.title}</span>
                 </li>
               ))
             }
+            <li id="calendar-empty-msg" class="hidden opacity-65">
+              No upcoming events scheduled.
+            </li>
           </ul>
         </section>
 
@@ -162,12 +164,42 @@ const upcomingEvents =
 </Layout>
 
 <script>
-  document.addEventListener("astro:page-load", () => {
+  function filterHomeCalendar() {
+    const preview = document.getElementById("market-calendar-preview");
+    if (!preview) return;
+
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+    const items = Array.from(
+      preview.querySelectorAll<HTMLLIElement>("li[data-end-date]")
+    );
+    const upcoming = items.filter(el => (el.dataset.endDate ?? "") >= today);
+
+    const featured = upcoming.filter(el => el.dataset.featured === "true");
+    const nonFeatured = upcoming.filter(el => el.dataset.featured !== "true");
+    const toShow = new Set([...featured, ...nonFeatured].slice(0, 3));
+
+    items.forEach(el => {
+      el.classList.toggle("hidden", !toShow.has(el));
+    });
+
+    const emptyMsg = document.getElementById("calendar-empty-msg");
+    if (emptyMsg) {
+      emptyMsg.classList.toggle("hidden", toShow.size > 0);
+    }
+  }
+
+  function initHomePage() {
     const indexLayout = (document.querySelector("#main-content") as HTMLElement)
       ?.dataset;
     const baseRoot = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     if (indexLayout?.layout) {
       sessionStorage.setItem("backUrl", indexLayout.homePath ?? baseRoot);
     }
-  });
+    filterHomeCalendar();
+  }
+
+  initHomePage();
+  document.addEventListener("astro:page-load", initHomePage);
 </script>
