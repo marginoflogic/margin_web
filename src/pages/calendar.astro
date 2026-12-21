@@ -19,6 +19,193 @@ import { marketEvents, macroEvents } from "@/data/marketEvents";
           Cross-Market Structural &amp; Liquidity Events
         </h2>
         <div class="border-border overflow-x-auto rounded-md border">
+          <table class="w-full text-left text-sm" data-calendar-table>
+            <thead class="border-border border-b-2 bg-white/5 text-xs tracking-wider uppercase">
+              <tr>
+                <th class="px-4 py-3 font-semibold">Date</th>
+                <th class="px-4 py-3 font-semibold">Event</th>
+                <th class="px-4 py-3 font-semibold">Market Mechanics &amp; Impact</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                marketEvents.map((event, index) => {
+                  const showDate =
+                    index === 0 || marketEvents[index - 1].date !== event.date;
+                  return (
+                    <tr
+                      class={index > 0 && showDate ? "border-border border-t" : ""}
+                      data-end-date={event.endDate}
+                      data-date={event.date}
+                    >
+                      <td
+                        class="whitespace-nowrap px-4 py-4 align-top font-mono text-sm opacity-80"
+                        data-date-cell
+                      >
+                        {showDate ? event.date : ""}
+                      </td>
+                      <td class="whitespace-nowrap px-4 py-4 align-top text-sm font-medium">
+                        {event.title}
+                      </td>
+                      <td class="px-4 py-4 align-top text-sm leading-relaxed opacity-85">
+                        {event.impact}
+                      </td>
+                    </tr>
+                  );
+                })
+              }
+              <tr class="hidden" data-empty-row>
+                <td colspan="3" class="px-4 py-6 text-center text-sm opacity-65">
+                  No upcoming structural events scheduled.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Sekcia 2: Natívny mesačný makro kalendár (Critical G8) -->
+      <section>
+        <h2 class="mb-4 text-lg font-semibold tracking-wide">
+          Critical Macro Releases (G8)
+        </h2>
+        <div class="border-border overflow-x-auto rounded-md border">
+          <table class="w-full text-left text-sm" data-calendar-table>
+            <thead class="border-border border-b-2 bg-white/5 text-xs tracking-wider uppercase">
+              <tr>
+                <th class="px-4 py-3 font-semibold">Date</th>
+                <th class="px-4 py-3 font-semibold">Time (CET)</th>
+                <th class="px-4 py-3 font-semibold">Currency</th>
+                <th class="px-4 py-3 font-semibold">Event</th>
+                <th class="px-4 py-3 text-right font-semibold">Forecast</th>
+                <th class="px-4 py-3 text-right font-semibold">Previous</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                macroEvents.map((item, index) => {
+                  const showDate =
+                    index === 0 || macroEvents[index - 1].date !== item.date;
+                  return (
+                    <tr
+                      class={index > 0 && showDate ? "border-border border-t" : ""}
+                      data-end-date={item.endDate}
+                      data-date={item.date}
+                    >
+                      <td
+                        class="whitespace-nowrap px-4 py-3.5 font-mono text-sm opacity-80"
+                        data-date-cell
+                      >
+                        {showDate ? item.date : ""}
+                      </td>
+                      <td class="whitespace-nowrap px-4 py-3.5 font-mono text-sm opacity-75">
+                        {item.time}
+                      </td>
+                      <td class="whitespace-nowrap px-4 py-3.5 font-mono text-sm font-semibold">
+                        {item.currency}
+                      </td>
+                      <td class="px-4 py-3.5 text-sm font-medium">
+                        <div class="flex items-center gap-2.5">
+                          <span
+                            class="inline-block size-2 shrink-0 rounded-full bg-red-500"
+                            aria-hidden="true"
+                          />
+                          <span>{item.event}</span>
+                        </div>
+                      </td>
+                      <td class="whitespace-nowrap px-4 py-3.5 text-right font-mono text-sm opacity-85">
+                        {item.forecast}
+                      </td>
+                      <td class="whitespace-nowrap px-4 py-3.5 text-right font-mono text-sm opacity-75">
+                        {item.previous}
+                      </td>
+                    </tr>
+                  );
+                })
+              }
+              <tr class="hidden" data-empty-row>
+                <td colspan="6" class="px-4 py-6 text-center text-sm opacity-65">
+                  No upcoming macro releases scheduled.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </Main>
+  <Footer />
+</Layout>
+
+<script>
+  function filterCalendarTables() {
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+    const tables = document.querySelectorAll<HTMLTableElement>(
+      "table[data-calendar-table]"
+    );
+
+    tables.forEach(table => {
+      const rows = Array.from(
+        table.querySelectorAll<HTMLTableRowElement>("tbody tr[data-end-date]")
+      );
+      let visibleCount = 0;
+      let prevDate = "";
+
+      rows.forEach(row => {
+        const endDate = row.dataset.endDate ?? "";
+        const isUpcoming = endDate >= today;
+
+        row.classList.toggle("hidden", !isUpcoming);
+
+        if (isUpcoming) {
+          const currentDate = row.dataset.date ?? "";
+          const showDate = visibleCount === 0 || currentDate !== prevDate;
+
+          row.classList.toggle("border-t", visibleCount > 0 && showDate);
+          row.classList.toggle("border-border", visibleCount > 0 && showDate);
+
+          const dateCell = row.querySelector<HTMLTableCellElement>("[data-date-cell]");
+          if (dateCell) {
+            dateCell.textContent = showDate ? currentDate : "";
+          }
+
+          prevDate = currentDate;
+          visibleCount++;
+        }
+      });
+
+      const emptyRow = table.querySelector<HTMLTableRowElement>("[data-empty-row]");
+      if (emptyRow) {
+        emptyRow.classList.toggle("hidden", visibleCount > 0);
+      }
+    });
+  }
+
+  filterCalendarTables();
+  document.addEventListener("astro:page-load", filterCalendarTables);
+</script>---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Main from "@/components/Main.astro";
+import { marketEvents, macroEvents } from "@/data/marketEvents";
+---
+
+<Layout title="Calendar | Margin of Logic">
+  <Header />
+  <Main
+    pageTitle="Market Calendar"
+    pageDesc="Cross-market structural liquidity events and critical macroeconomic releases."
+  >
+    <div class="space-y-12">
+      <!-- Sekcia 1: Celotrhové štrukturálne a likviditné udalosti -->
+      <section>
+        <h2 class="mb-4 text-lg font-semibold tracking-wide">
+          Cross-Market Structural &amp; Liquidity Events
+        </h2>
+        <div class="border-border overflow-x-auto rounded-md border">
           <table class="w-full text-left text-sm">
             <thead class="border-border border-b-2 bg-white/5 text-xs tracking-wider uppercase">
               <tr>
