@@ -8,6 +8,23 @@ export interface IgPost {
 
 export const igPosts: IgPost[] = [
   {
+    date: "20 Dec, 2026",
+    image: "/ig/26-12-20.png",
+    url: "https://www.instagram.com/p/DhK7jtGJW0S/",
+    preview:"Big market players use news headlines to fill orders at price extremes.",
+    moreText: `Many new forex traders assume that inflation numbers or central bank announcements directly push currency pairs up or down. In reality, price moves because of actual buy and sell volume in the market.
+
+Large institutions—such as major banks and investment funds—manage massive positions. They cannot enter or exit billions of dollars during a quiet trading session without causing a large price jump against themselves. To close a large position cleanly, they need a wave of opposing orders.
+
+Scheduled news events solve this problem. When headlines highlight high interest rates or strong economic data, thousands of retail traders react at the same time. If a currency pair is already sitting at a multi-month high or low, two types of orders gather right at that edge: stop-losses from traders betting on a reversal, and fresh breakout orders from traders jumping into the move.
+
+For large players, this surge of activity provides the exact liquidity needed to take profits and exit. Once those orders are absorbed, the market often runs out of buying or selling pressure and reverses sharply, trapping late entries at the worst possible price.
+
+Reading forex through liquidity and volume rather than headlines removes the confusion behind sudden reversals.
+Margin breaks down real market mechanics into clear, practical observations for everyday traders.
+`,
+  },
+  {
     date: "17 Dec, 2026",
     image: "/ig/26-12-17.png",
     url: "https://www.instagram.com/p/DhCu78mpBmR/",
