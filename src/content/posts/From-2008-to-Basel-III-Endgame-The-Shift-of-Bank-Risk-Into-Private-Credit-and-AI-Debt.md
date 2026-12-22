@@ -46,7 +46,7 @@ During stable economic periods, this model generates steady fee income for banks
 
 <div class="w-full md:w-2/3 mx-auto">
 
-![The 2028 Credit Pipeline: Risk Migration and Circular Funding](../../assets/images/SPNJestd.jpg)
+![The 2028 Credit Pipeline: Risk Migration and Circular Funding](../../assets/images/SPNJestd_1.jpg)
 
 </div>
 
