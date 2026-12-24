@@ -39,7 +39,7 @@ When credit risk leaves commercial banks, it does not vanish—it settles on bal
 
 <div class="w-full md:w-2/3 mx-auto">
 
-!Leverage Structure and Stress Indicators in Shadow Banking (2026)](../../assets/images/Gemini_Generated_Image_5349a2cce7a69d81.jpg)
+![Leverage Structure and Stress Indicators in Shadow Banking (2026)](../../assets/images/Gemini_Generated_Image_5349a2cce7a69d81.jpg)
 
 </div>
 
