@@ -36,6 +36,12 @@ Across North America and Europe, speculative-grade corporate debt maturities are
 
 Refinancing $500 billion in maturing debt requires either strong internal cash generation or willing institutional lenders. If end-user revenue from AI applications fails to match the pace of infrastructure capital expenditure, borrowers facing 2028 maturities will confront higher refinancing spreads, stricter collateral requirements, or restricted credit access—precisely as revised US Basel III Endgame bank capital rules take effect in January 2028.
 
+<div class="w-full md:w-2/3 mx-auto">
+
+![Popis obrázka](../../assets/images/presnyimage_6ee75d0d16cad423.jpg)
+
+</div>
+
 ## 4. Institutional Positioning Across Credit and Equities
 
 Institutional hedge funds and asset managers are not waiting for 2028 to price these structural gaps. Positioning has split into two distinct mechanical approaches:
