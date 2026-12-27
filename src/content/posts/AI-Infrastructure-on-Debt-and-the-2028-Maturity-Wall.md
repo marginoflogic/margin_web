@@ -38,7 +38,7 @@ Refinancing $500 billion in maturing debt requires either strong internal cash g
 
 <div class="w-full md:w-2/3 mx-auto">
 
-![Popis obrázka](../../assets/images/presnyimage_6ee75d0d16cad423.jpg)
+![AI Infrastructure on Debt and the 2028 Maturity Wall](../../assets/images/presnyimage_6ee75d0d16cad423.jpg)
 
 </div>
 
