@@ -8,6 +8,26 @@ export interface IgPost {
 
 export const igPosts: IgPost[] = [
   {
+    date: "28 Dec, 2026",
+    image: "/ig/26-12-28.png",
+    url: "https://www.instagram.com/p/DhffruaJDhO/",
+    preview:"Retail traders make up only a tiny fraction of the $9.6 trillion daily FX market.",
+    moreText: `The foreign exchange market processes roughly $9.6 trillion in daily volume—about 30 times daily global economic output. Many people assume this massive flow comes mostly from commercial banks exchanging money for businesses or from individual traders on retail apps.
+
+Data from the Bank for International Settlements shows a very different structure. Roughly 46% of daily volume takes place directly between large dealer banks, and 42% consists of short-term currency swaps used to manage US dollar funding rather than to bet on price direction.
+
+Outside those dealer banks sits a large group of institutional traders whose primary goal is generating returns from currency movements:
+• Hedge funds and proprietary trading firms account for roughly $760 billion per day.
+• Institutional investors—including asset managers, pension funds, insurers, and specialized currency managers—account for roughly $1.26 trillion per day.
+
+This group includes global macro funds trading central bank policy shifts, automated computer-driven funds following multi-month price trends, and specialized currency managers running dedicated portfolios for large pension systems.
+
+Unlike retail participants, these institutions do not rely solely on basic spot accounts. They execute nearly $800 billion per day in spot currencies, over $545 billion in forward contracts, and over $160 billion in currency options.
+
+While dealer banks absorb orders and provide continuous liquidity, these active institutional funds supply the aggressive volume that determines where currency prices move next.
+`,
+  },
+  {
     date: "20 Dec, 2026",
     image: "/ig/26-12-20.png",
     url: "https://www.instagram.com/p/DhK7jtGJW0S/",
