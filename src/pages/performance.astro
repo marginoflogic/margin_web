@@ -56,10 +56,10 @@ import Main from "@/components/Main.astro";
         </dl>
       </section>
 
-      <!-- 1/3 LEFT (Stacked Monthly Cards) + 2/3 RIGHT (Graphs) -->
-      <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
-        <!-- LEFT COLUMN (1/3): Stacked Monthly Cards -->
-        <section class="space-y-4 lg:col-span-1">
+      <!-- 1/4 LEFT (Stacked Monthly Cards) + 3/4 RIGHT (Graphs) -->
+      <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+        <!-- LEFT COLUMN: Stacked Monthly Cards -->
+        <section class="space-y-4 lg:col-span-4 xl:col-span-3">
           <!-- DECEMBER 2026 -->
           <article class="flex flex-col justify-between rounded-lg border border-[rgba(230,166,86,0.5)] bg-[rgba(230,166,86,0.03)] p-4">
             <div class="space-y-3">
@@ -71,9 +71,10 @@ import Main from "@/components/Main.astro";
               </div>
 
               <dl class="space-y-2.5 text-sm">
-                <div class="flex items-start justify-between gap-2">
-                  <dt class="opacity-70">Winning</dt>
-                  <dd class="text-right font-mono text-xs leading-snug">
+                <div class="flex items-start gap-2">
+                  <dt class="shrink-0 opacity-70">Winning</dt>
+                  <span class="border-border/50 mt-3 flex-1 border-b border-dotted" aria-hidden="true"></span>
+                  <dd class="shrink-0 text-right font-mono text-xs leading-snug">
                     <div>
                       <span class="text-sm font-semibold text-emerald-400">100,0%</span>
                       <span class="opacity-75"> (13 trades)</span>
@@ -82,9 +83,10 @@ import Main from "@/components/Main.astro";
                   </dd>
                 </div>
 
-                <div class="flex items-start justify-between gap-2">
-                  <dt class="opacity-70">Losing</dt>
-                  <dd class="text-right font-mono text-xs leading-snug">
+                <div class="flex items-start gap-2">
+                  <dt class="shrink-0 opacity-70">Losing</dt>
+                  <span class="border-border/50 mt-3 flex-1 border-b border-dotted" aria-hidden="true"></span>
+                  <dd class="shrink-0 text-right font-mono text-xs leading-snug">
                     <div>
                       <span class="text-sm font-semibold">0,0%</span>
                       <span class="opacity-75"> (0 trades)</span>
@@ -93,21 +95,24 @@ import Main from "@/components/Main.astro";
                   </dd>
                 </div>
 
-                <div class="border-border flex items-baseline justify-between gap-2 border-t pt-2.5">
-                  <dt class="font-medium">Net Pips</dt>
-                  <dd class="text-accent font-mono text-base font-bold">
+                <div class="border-border flex items-baseline gap-2 border-t pt-2.5">
+                  <dt class="shrink-0 font-medium">Net Pips</dt>
+                  <span class="border-border/50 flex-1 border-b border-dotted" aria-hidden="true"></span>
+                  <dd class="text-accent shrink-0 font-mono text-base font-bold">
                     +870,8 pips
                   </dd>
                 </div>
 
-                <div class="flex items-baseline justify-between gap-2">
-                  <dt class="opacity-70">Avg / Trade</dt>
-                  <dd class="font-mono font-medium">+67,0 pips</dd>
+                <div class="flex items-baseline gap-2">
+                  <dt class="shrink-0 opacity-70">Avg / Trade</dt>
+                  <span class="border-border/50 flex-1 border-b border-dotted" aria-hidden="true"></span>
+                  <dd class="shrink-0 font-mono font-medium">+67,0 pips</dd>
                 </div>
 
-                <div class="flex items-baseline justify-between gap-2">
-                  <dt class="opacity-70">Avg Holding</dt>
-                  <dd class="font-mono font-medium">15,97 days</dd>
+                <div class="flex items-baseline gap-2">
+                  <dt class="shrink-0 opacity-70">Avg Holding</dt>
+                  <span class="border-border/50 flex-1 border-b border-dotted" aria-hidden="true"></span>
+                  <dd class="shrink-0 font-mono font-medium">15,97 days</dd>
                 </div>
               </dl>
             </div>
@@ -124,9 +129,10 @@ import Main from "@/components/Main.astro";
               </div>
 
               <dl class="space-y-2.5 text-sm">
-                <div class="flex items-start justify-between gap-2">
-                  <dt class="opacity-70">Winning</dt>
-                  <dd class="text-right font-mono text-xs leading-snug">
+                <div class="flex items-start gap-2">
+                  <dt class="shrink-0 opacity-70">Winning</dt>
+                  <span class="border-border/50 mt-3 flex-1 border-b border-dotted" aria-hidden="true"></span>
+                  <dd class="shrink-0 text-right font-mono text-xs leading-snug">
                     <div>
                       <span class="text-sm font-semibold text-emerald-400">93,5%</span>
                       <span class="opacity-75"> (29 trades)</span>
@@ -135,9 +141,10 @@ import Main from "@/components/Main.astro";
                   </dd>
                 </div>
 
-                <div class="flex items-start justify-between gap-2">
-                  <dt class="opacity-70">Losing</dt>
-                  <dd class="text-right font-mono text-xs leading-snug">
+                <div class="flex items-start gap-2">
+                  <dt class="shrink-0 opacity-70">Losing</dt>
+                  <span class="border-border/50 mt-3 flex-1 border-b border-dotted" aria-hidden="true"></span>
+                  <dd class="shrink-0 text-right font-mono text-xs leading-snug">
                     <div>
                       <span class="text-sm font-semibold text-red-400">6,5%</span>
                       <span class="opacity-75"> (2 trades)</span>
@@ -146,21 +153,24 @@ import Main from "@/components/Main.astro";
                   </dd>
                 </div>
 
-                <div class="border-border flex items-baseline justify-between gap-2 border-t pt-2.5">
-                  <dt class="font-medium">Net Pips</dt>
-                  <dd class="text-accent font-mono text-base font-bold">
+                <div class="border-border flex items-baseline gap-2 border-t pt-2.5">
+                  <dt class="shrink-0 font-medium">Net Pips</dt>
+                  <span class="border-border/50 flex-1 border-b border-dotted" aria-hidden="true"></span>
+                  <dd class="text-accent shrink-0 font-mono text-base font-bold">
                     +2458,0 pips
                   </dd>
                 </div>
 
-                <div class="flex items-baseline justify-between gap-2">
-                  <dt class="opacity-70">Avg / Trade</dt>
-                  <dd class="font-mono font-medium">+79,3 pips</dd>
+                <div class="flex items-baseline gap-2">
+                  <dt class="shrink-0 opacity-70">Avg / Trade</dt>
+                  <span class="border-border/50 flex-1 border-b border-dotted" aria-hidden="true"></span>
+                  <dd class="shrink-0 font-mono font-medium">+79,3 pips</dd>
                 </div>
 
-                <div class="flex items-baseline justify-between gap-2">
-                  <dt class="opacity-70">Avg Holding</dt>
-                  <dd class="font-mono font-medium">7,07 days</dd>
+                <div class="flex items-baseline gap-2">
+                  <dt class="shrink-0 opacity-70">Avg Holding</dt>
+                  <span class="border-border/50 flex-1 border-b border-dotted" aria-hidden="true"></span>
+                  <dd class="shrink-0 font-mono font-medium">7,07 days</dd>
                 </div>
               </dl>
             </div>
@@ -177,9 +187,10 @@ import Main from "@/components/Main.astro";
               </div>
 
               <dl class="space-y-2.5 text-sm">
-                <div class="flex items-start justify-between gap-2">
-                  <dt class="opacity-70">Winning</dt>
-                  <dd class="text-right font-mono text-xs leading-snug">
+                <div class="flex items-start gap-2">
+                  <dt class="shrink-0 opacity-70">Winning</dt>
+                  <span class="border-border/50 mt-3 flex-1 border-b border-dotted" aria-hidden="true"></span>
+                  <dd class="shrink-0 text-right font-mono text-xs leading-snug">
                     <div>
                       <span class="text-sm font-semibold text-emerald-400">90,2%</span>
                       <span class="opacity-75"> (37 trades)</span>
@@ -188,9 +199,10 @@ import Main from "@/components/Main.astro";
                   </dd>
                 </div>
 
-                <div class="flex items-start justify-between gap-2">
-                  <dt class="opacity-70">Losing</dt>
-                  <dd class="text-right font-mono text-xs leading-snug">
+                <div class="flex items-start gap-2">
+                  <dt class="shrink-0 opacity-70">Losing</dt>
+                  <span class="border-border/50 mt-3 flex-1 border-b border-dotted" aria-hidden="true"></span>
+                  <dd class="shrink-0 text-right font-mono text-xs leading-snug">
                     <div>
                       <span class="text-sm font-semibold text-red-400">9,8%</span>
                       <span class="opacity-75"> (4 trades)</span>
@@ -199,30 +211,33 @@ import Main from "@/components/Main.astro";
                   </dd>
                 </div>
 
-                <div class="border-border flex items-baseline justify-between gap-2 border-t pt-2.5">
-                  <dt class="font-medium">Net Pips</dt>
-                  <dd class="text-accent font-mono text-base font-bold">
+                <div class="border-border flex items-baseline gap-2 border-t pt-2.5">
+                  <dt class="shrink-0 font-medium">Net Pips</dt>
+                  <span class="border-border/50 flex-1 border-b border-dotted" aria-hidden="true"></span>
+                  <dd class="text-accent shrink-0 font-mono text-base font-bold">
                     +1467,1 pips
                   </dd>
                 </div>
 
-                <div class="flex items-baseline justify-between gap-2">
-                  <dt class="opacity-70">Avg / Trade</dt>
-                  <dd class="font-mono font-medium">+35,8 pips</dd>
+                <div class="flex items-baseline gap-2">
+                  <dt class="shrink-0 opacity-70">Avg / Trade</dt>
+                  <span class="border-border/50 flex-1 border-b border-dotted" aria-hidden="true"></span>
+                  <dd class="shrink-0 font-mono font-medium">+35,8 pips</dd>
                 </div>
 
-                <div class="flex items-baseline justify-between gap-2">
-                  <dt class="opacity-70">Avg Holding</dt>
-                  <dd class="font-mono font-medium">6,61 days</dd>
+                <div class="flex items-baseline gap-2">
+                  <dt class="shrink-0 opacity-70">Avg Holding</dt>
+                  <span class="border-border/50 flex-1 border-b border-dotted" aria-hidden="true"></span>
+                  <dd class="shrink-0 font-mono font-medium">6,61 days</dd>
                 </div>
               </dl>
             </div>
           </article>
         </section>
 
-        <!-- RIGHT COLUMN (2/3): Graphical Analytics -->
-        <aside class="space-y-4 lg:col-span-2">
-          <!-- GRAPH 1: Win Rate Progression -->
+        <!-- RIGHT COLUMN: Graphical Analytics -->
+        <aside class="space-y-4 lg:col-span-8 xl:col-span-9">
+          <!-- GRAPH 1: Win Rate Progression (Full Width of Right Column) -->
           <div class="border-border rounded-lg border p-5">
             <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
               <h3 class="text-accent text-sm font-bold tracking-wider uppercase">
@@ -234,22 +249,22 @@ import Main from "@/components/Main.astro";
             </div>
 
             <div class="w-full">
-              <svg viewBox="0 0 720 140" class="h-auto max-h-[155px] w-full">
+              <svg viewBox="0 0 840 150" class="h-auto w-full">
                 <!-- Grid Lines -->
-                <line x1="20" y1="30" x2="700" y2="30" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 3" />
-                <line x1="20" y1="68" x2="700" y2="68" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 3" />
-                <line x1="20" y1="106" x2="700" y2="106" stroke="currentColor" stroke-opacity="0.18" />
+                <line x1="20" y1="32" x2="820" y2="32" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 3" />
+                <line x1="20" y1="72" x2="820" y2="72" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 3" />
+                <line x1="20" y1="112" x2="820" y2="112" stroke="currentColor" stroke-opacity="0.18" />
 
                 <!-- Area under line -->
                 <path
-                  d="M110,80 L360,62 L610,30 L610,106 L110,106 Z"
+                  d="M90,84 L420,66 L750,32 L750,112 L90,112 Z"
                   fill="#10b981"
                   fill-opacity="0.1"
                 />
 
                 <!-- Progression Line -->
                 <polyline
-                  points="110,80 360,62 610,30"
+                  points="90,84 420,66 750,32"
                   fill="none"
                   stroke="#34d399"
                   stroke-width="2.2"
@@ -258,137 +273,142 @@ import Main from "@/components/Main.astro";
                 />
 
                 <!-- Points -->
-                <circle cx="110" cy="80" r="4" fill="#34d399" fill-opacity="0.7" />
-                <circle cx="360" cy="62" r="4.5" fill="#34d399" fill-opacity="0.85" />
-                <circle cx="610" cy="30" r="5" fill="#34d399" />
+                <circle cx="90" cy="84" r="4" fill="#34d399" fill-opacity="0.7" />
+                <circle cx="420" cy="66" r="4.5" fill="#34d399" fill-opacity="0.85" />
+                <circle cx="750" cy="32" r="5" fill="#34d399" />
 
                 <!-- Value Labels -->
-                <text x="110" y="66" text-anchor="middle" fill="currentColor" fill-opacity="0.8" font-size="12" font-family="monospace">
+                <text x="90" y="69" text-anchor="middle" fill="currentColor" fill-opacity="0.8" font-size="12" font-family="monospace">
                   90,2%
                 </text>
-                <text x="360" y="48" text-anchor="middle" fill="currentColor" fill-opacity="0.85" font-size="12" font-family="monospace">
+                <text x="420" y="51" text-anchor="middle" fill="currentColor" fill-opacity="0.85" font-size="12" font-family="monospace">
                   93,5%
                 </text>
-                <text x="610" y="18" text-anchor="middle" fill="#34d399" font-size="12.5" font-weight="700" font-family="monospace">
+                <text x="750" y="19" text-anchor="middle" fill="#34d399" font-size="12.5" font-weight="700" font-family="monospace">
                   100,0%
                 </text>
 
                 <!-- Month Labels -->
-                <text x="110" y="128" text-anchor="middle" fill="currentColor" fill-opacity="0.7" font-size="11.5">
+                <text x="90" y="135" text-anchor="middle" fill="currentColor" fill-opacity="0.7" font-size="11.5">
                   October 2026
                 </text>
-                <text x="360" y="128" text-anchor="middle" fill="currentColor" fill-opacity="0.75" font-size="11.5">
+                <text x="420" y="135" text-anchor="middle" fill="currentColor" fill-opacity="0.75" font-size="11.5">
                   November 2026
                 </text>
-                <text x="610" y="128" text-anchor="middle" fill="currentColor" fill-opacity="0.95" font-size="11.5" font-weight="600">
+                <text x="750" y="135" text-anchor="middle" fill="currentColor" fill-opacity="0.95" font-size="11.5" font-weight="600">
                   December 2026
                 </text>
               </svg>
             </div>
           </div>
 
-          <!-- GRAPH 2: Wins vs. Losses Ratio -->
-          <div class="border-border space-y-4 rounded-lg border p-5">
-            <div class="flex items-baseline justify-between gap-2">
-              <h3 class="text-accent text-sm font-bold tracking-wider uppercase">
-                Wins vs. Losses Ratio
-              </h3>
-              <div class="flex items-center gap-3 text-xs opacity-80">
-                <span class="flex items-center gap-1.5">
-                  <span class="inline-block size-2 rounded-full bg-emerald-500"></span>
-                  Win
+          <!-- BOTTOM GRAPHS SIDE-BY-SIDE -->
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <!-- GRAPH 2: Wins vs. Losses Ratio -->
+            <div class="border-border flex flex-col justify-between space-y-4 rounded-lg border p-5">
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="text-accent text-sm font-bold tracking-wider uppercase">
+                  Wins vs. Losses Ratio
+                </h3>
+                <div class="flex items-center gap-3 text-xs opacity-80">
+                  <span class="flex items-center gap-1.5">
+                    <span class="inline-block size-2 rounded-full bg-emerald-500"></span>
+                    Win
+                  </span>
+                  <span class="flex items-center gap-1.5">
+                    <span class="inline-block size-2 rounded-full bg-red-500 opacity-85"></span>
+                    Loss
+                  </span>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <div class="space-y-1.5">
+                  <div class="flex items-baseline justify-between text-sm">
+                    <span class="font-semibold">December 2026</span>
+                    <span class="font-mono text-xs opacity-80">13 wins / 0 losses</span>
+                  </div>
+                  <div class="flex h-2.5 w-full overflow-hidden rounded-full">
+                    <div class="h-full bg-emerald-500" style="width: 100%"></div>
+                  </div>
+                  <div class="flex justify-between font-mono text-xs opacity-75">
+                    <span class="text-emerald-400">+870,8 pips</span>
+                    <span>0,0 pips</span>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="flex items-baseline justify-between text-sm">
+                    <span class="font-medium opacity-85">November 2026</span>
+                    <span class="font-mono text-xs opacity-80">29 wins / 2 losses</span>
+                  </div>
+                  <div class="flex h-2.5 w-full overflow-hidden rounded-full">
+                    <div class="h-full bg-emerald-500 opacity-80" style="width: 93.5%"></div>
+                    <div class="h-full bg-red-500 opacity-85" style="width: 6.5%"></div>
+                  </div>
+                  <div class="flex justify-between font-mono text-xs opacity-75">
+                    <span class="text-emerald-400/85">+2487,6 pips</span>
+                    <span class="text-red-400/85">-29,6 pips</span>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="flex items-baseline justify-between text-sm">
+                    <span class="font-medium opacity-85">October 2026</span>
+                    <span class="font-mono text-xs opacity-80">37 wins / 4 losses</span>
+                  </div>
+                  <div class="flex h-2.5 w-full overflow-hidden rounded-full">
+                    <div class="h-full bg-emerald-500 opacity-65" style="width: 90.2%"></div>
+                    <div class="h-full bg-red-500 opacity-75" style="width: 9.8%"></div>
+                  </div>
+                  <div class="flex justify-between font-mono text-xs opacity-75">
+                    <span class="text-emerald-400/75">+1662,5 pips</span>
+                    <span class="text-red-400/80">-195,4 pips</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- GRAPH 3: Monthly Net Pips -->
+            <div class="border-border flex flex-col justify-between space-y-4 rounded-lg border p-5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-accent text-sm font-bold tracking-wider uppercase">
+                  Monthly Net Pips
+                </h3>
+                <span class="font-mono text-xs font-semibold opacity-75">
+                  -64,6% vs. Nov
                 </span>
-                <span class="flex items-center gap-1.5">
-                  <span class="inline-block size-2 rounded-full bg-red-500 opacity-85"></span>
-                  Loss
-                </span>
               </div>
-            </div>
 
-            <div class="space-y-1.5">
-              <div class="flex items-baseline justify-between text-sm">
-                <span class="font-semibold">December 2026</span>
-                <span class="font-mono text-xs opacity-80">13 wins / 0 losses</span>
-              </div>
-              <div class="flex h-2.5 w-full overflow-hidden rounded-full">
-                <div class="h-full bg-emerald-500" style="width: 100%"></div>
-              </div>
-              <div class="flex justify-between font-mono text-xs opacity-75">
-                <span class="text-emerald-400">+870,8 pips</span>
-                <span>0,0 pips</span>
-              </div>
-            </div>
-
-            <div class="space-y-1.5">
-              <div class="flex items-baseline justify-between text-sm">
-                <span class="font-medium opacity-85">November 2026</span>
-                <span class="font-mono text-xs opacity-80">29 wins / 2 losses</span>
-              </div>
-              <div class="flex h-2.5 w-full overflow-hidden rounded-full">
-                <div class="h-full bg-emerald-500 opacity-80" style="width: 93.5%"></div>
-                <div class="h-full bg-red-500 opacity-85" style="width: 6.5%"></div>
-              </div>
-              <div class="flex justify-between font-mono text-xs opacity-75">
-                <span class="text-emerald-400/85">+2487,6 pips</span>
-                <span class="text-red-400/85">-29,6 pips</span>
-              </div>
-            </div>
-
-            <div class="space-y-1.5">
-              <div class="flex items-baseline justify-between text-sm">
-                <span class="font-medium opacity-85">October 2026</span>
-                <span class="font-mono text-xs opacity-80">37 wins / 4 losses</span>
-              </div>
-              <div class="flex h-2.5 w-full overflow-hidden rounded-full">
-                <div class="h-full bg-emerald-500 opacity-65" style="width: 90.2%"></div>
-                <div class="h-full bg-red-500 opacity-75" style="width: 9.8%"></div>
-              </div>
-              <div class="flex justify-between font-mono text-xs opacity-75">
-                <span class="text-emerald-400/75">+1662,5 pips</span>
-                <span class="text-red-400/80">-195,4 pips</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- GRAPH 3: Monthly Net Pips -->
-          <div class="border-border space-y-4 rounded-lg border p-5">
-            <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 class="text-accent text-sm font-bold tracking-wider uppercase">
-                Monthly Net Pips
-              </h3>
-              <span class="font-mono text-xs font-semibold opacity-75">
-                Progress: -64,6% vs. Nov
-              </span>
-            </div>
-
-            <div class="space-y-3">
-              <div class="space-y-1.5">
-                <div class="flex justify-between text-sm">
-                  <span class="font-semibold">December 2026</span>
-                  <span class="text-accent font-mono font-bold">+870,8 pips</span>
+              <div class="space-y-4">
+                <div class="space-y-1.5">
+                  <div class="flex justify-between text-sm">
+                    <span class="font-semibold">December 2026</span>
+                    <span class="text-accent font-mono font-bold">+870,8 pips</span>
+                  </div>
+                  <div class="h-2.5 w-full overflow-hidden rounded-full bg-[rgba(148,163,184,0.18)]">
+                    <div class="bg-accent h-full rounded-full" style="width: 35.4%"></div>
+                  </div>
                 </div>
-                <div class="h-2.5 w-full overflow-hidden rounded-full bg-[rgba(148,163,184,0.18)]">
-                  <div class="bg-accent h-full rounded-full" style="width: 35.4%"></div>
-                </div>
-              </div>
 
-              <div class="space-y-1.5">
-                <div class="flex justify-between text-sm">
-                  <span class="opacity-85">November 2026</span>
-                  <span class="font-mono font-medium">+2458,0 pips</span>
+                <div class="space-y-1.5">
+                  <div class="flex justify-between text-sm">
+                    <span class="opacity-85">November 2026</span>
+                    <span class="font-mono font-medium">+2458,0 pips</span>
+                  </div>
+                  <div class="h-2.5 w-full overflow-hidden rounded-full bg-[rgba(148,163,184,0.18)]">
+                    <div class="bg-accent h-full rounded-full opacity-75" style="width: 100%"></div>
+                  </div>
                 </div>
-                <div class="h-2.5 w-full overflow-hidden rounded-full bg-[rgba(148,163,184,0.18)]">
-                  <div class="bg-accent h-full rounded-full opacity-75" style="width: 100%"></div>
-                </div>
-              </div>
 
-              <div class="space-y-1.5">
-                <div class="flex justify-between text-sm">
-                  <span class="opacity-85">October 2026</span>
-                  <span class="font-mono font-medium">+1467,1 pips</span>
-                </div>
-                <div class="h-2.5 w-full overflow-hidden rounded-full bg-[rgba(148,163,184,0.18)]">
-                  <div class="bg-accent h-full rounded-full opacity-55" style="width: 59.7%"></div>
+                <div class="space-y-1.5">
+                  <div class="flex justify-between text-sm">
+                    <span class="opacity-85">October 2026</span>
+                    <span class="font-mono font-medium">+1467,1 pips</span>
+                  </div>
+                  <div class="h-2.5 w-full overflow-hidden rounded-full bg-[rgba(148,163,184,0.18)]">
+                    <div class="bg-accent h-full rounded-full opacity-55" style="width: 59.7%"></div>
+                  </div>
                 </div>
               </div>
             </div>
