@@ -2,6 +2,7 @@
 title: "Part 1_From 2008 to Basel III Endgame: The Shift of Bank Risk Into Private Credit and AI Debt"
 pubDatetime: 2026-12-21T21:00:00Z
 description: "Post-2008 capital rules moved risky corporate lending off bank balance sheets into private credit and Synthetic Risk Transfers. With AI infrastructure absorbing trillions in debt and US Basel III Endgame rules loosening ahead of 2028, credit risk has become less visible rather than smaller."
+ogImage: "../../assets/images/SPNJestd_1.jpg"
 tags:
   - volume
   - market-mechanics
