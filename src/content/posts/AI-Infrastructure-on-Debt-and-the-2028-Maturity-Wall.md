@@ -2,6 +2,7 @@
 title: "Part 3_AI Infrastructure on Debt and the 2028 Maturity Wall"
 pubDatetime: 2026-12-27T14:28:00Z
 description: "An analysis of AI infrastructure debt, circular vendor financing, and the gap between server depreciation schedules and GPU lifespans ahead of the $500 billion 2028 corporate debt maturity wall."
+ogImage: "../../assets/images/image_6ee75d0d16cad423.jpg"
 tags:
   - volume
   - market-mechanics
