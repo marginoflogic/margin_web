@@ -2,6 +2,7 @@
 title: "The Institutional Buy-Side on Forex: Capital Structure, Liquidity, and Price Discovery"
 pubDatetime: 2026-12-28T13:21:00Z
 description: "Beyond Tier-1 dealer banks and retail flow sits an active institutional buy-side generating over $2 trillion in daily FX volume. A structural breakdown of Pure-FX managers, Global Macro funds, multi-strategy pods, CTAs, and PTFs based on 2025 BIS data."
+ogImage: "../../assets/images/pic.jpg"
 tags:
   - volume
   - market-mechanics
