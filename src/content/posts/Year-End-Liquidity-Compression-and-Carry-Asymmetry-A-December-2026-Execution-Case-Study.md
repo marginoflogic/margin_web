@@ -18,7 +18,11 @@ Evaluating trading output solely through closed-trade win rate or monthly net pi
 
 Comparing Q4 2026 execution across 30 monitored FX pairs illustrates how book structure adapts when volatility contracts and financing costs diverge across currencies. Full broker platform screenshots for all three months are archived on the [Trade Performance](/performance) page.
 
+<div class="w-full md:w-2/3 mx-auto">
+
 ![December 2026 Execution: Liquidity and Carry Architecture](../../assets/images/vyhodnotnie_122026.jpg)
+
+</div>
 
 ## 1. Q4 Regime Shift: Frequency Contraction and Holding Duration
 
