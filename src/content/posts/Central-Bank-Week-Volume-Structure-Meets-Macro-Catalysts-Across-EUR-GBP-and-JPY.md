@@ -2,6 +2,7 @@
 title: "Central Bank Week: Volume Structure Meets Macro Catalysts Across EUR, GBP, and JPY"
 pubDatetime: 2026-12-12T13:00:00Z
 description: "With the ECB, BoE, and BoJ meeting within 48 hours, macro catalysts are colliding with major volume levels—including EUR/USD sitting 40 pips from its yearly POC. This article breaks down the execution mechanics of central bank week.."
+ogImage: "../../assets/images/central-bank-week-volume-meets-catalyst.jpg"
 tags:
   - volume
   - market-mechanics
