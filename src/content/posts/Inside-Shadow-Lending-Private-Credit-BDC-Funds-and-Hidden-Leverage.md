@@ -2,6 +2,7 @@
 title: "Part 2_Inside Shadow Lending: Private Credit, BDC Funds, and Hidden Leverage"
 pubDatetime: 2026-12-24T00:52:00Z
 description: "An analysis of private credit funds and BDCs: how bank credit lines create layered leverage, what 2026 redemption gates, rising PIK loans, and NAV discounts reveal about cash-flow stress, and how risk concentrates on insurer and pension balance sheets."
+ogImage: "../../assets/images/Gemini_Generated_Image_5349a2cce7a69d81.jpg"
 tags:
   - volume
   - market-mechanics
