@@ -148,23 +148,23 @@
 .app-prose table {
   width: 100%;
   border-collapse: collapse;
-  background-color: #0b1526;
-  border: 1px solid #24344d;
+  background-color: transparent;
+  border: 1px solid var(--border);
   border-radius: 8px;
   overflow: hidden;
   font-size: 0.9rem;
 }
 
 .app-prose thead tr {
-  background-color: #112038;
-  border-bottom: 2px solid #e6a656;
+  background-color: color-mix(in srgb, var(--accent) 8%, transparent);
+  border-bottom: 1.5px solid color-mix(in srgb, var(--accent) 50%, transparent);
 }
 
 .app-prose th {
   padding: 12px 14px;
-  color: #e6a656;
+  color: var(--accent);
   font-weight: 700;
-  border-right: 1px solid #24344d;
+  border-right: 1px solid var(--border);
 }
 
 .app-prose th:last-child,
@@ -173,7 +173,7 @@
 }
 
 .app-prose tbody tr {
-  border-bottom: 1px solid #24344d;
+  border-bottom: 1px solid var(--border);
 }
 
 .app-prose tbody tr:last-child {
@@ -182,13 +182,14 @@
 
 .app-prose td {
   padding: 11px 14px;
-  color: #d1d9e6;
-  border-right: 1px solid #24344d;
+  color: var(--foreground);
+  border-right: 1px solid var(--border);
 }
 
-/* Zvýraznený ľavý stĺpec (popisky metrík) */
-.app-prose td:first-child {
-  color: #e6a656;
+/* Zvýraznený ľavý stĺpec (vrátane tučného textu <strong>) */
+.app-prose td:first-child,
+.app-prose td:first-child strong {
+  color: var(--accent);
   font-weight: 600;
-  background-color: #0e1b30;
+  background-color: color-mix(in srgb, var(--accent) 4%, transparent);
 }
