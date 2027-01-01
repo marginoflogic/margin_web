@@ -2,6 +2,7 @@
 title: "Triple Expiration Mechanics: Institutional Rebalancing, Hedge Unwinds, and Cross-Market Spillover"
 pubDatetime: 2026-12-15T18:00:00Z
 description: "Quarterly triple expiration on December 18 triggers massive institutional contract rolling and dealer hedge unwinds. This article breaks down how mechanical settlement flows distort volume profiles and spill over into forex and commodities."
+ogImage: "../../assets/images/triple-expiration-mechanical-flows-vs-real-trends.jpg"
 tags:
   - volume
   - market-mechanics
