@@ -2,6 +2,7 @@
 title: "Part 4_Transmission Into Forex, Gold, and Crypto: Liquidity Mechanics Under Credit Stress"
 pubDatetime: 2026-12-31T15:58:00Z
 description: "When illiquid private credit funds face margin calls and redemptions, forced selling hits the most liquid public markets first. Credit stress transmits into crypto, gold, and equity indices while driving a distinct two-phase liquidity reaction across USD, JPY, and CHF."
+ogImage: "../../assets/images/pic4.jpg"
 tags:
   - volume
   - market-mechanics
@@ -34,8 +35,6 @@ On the foreign exchange market, institutional credit stress does not produce a s
 ![Transmission Liquidity](../../assets/images/pic4.jpg)
 
 </div>
-
-ogImage: "../../assets/images/pic4.jpg"
 
 ## 3. The European Context: SRT Exposure and Capital Ring-Fencing
 
