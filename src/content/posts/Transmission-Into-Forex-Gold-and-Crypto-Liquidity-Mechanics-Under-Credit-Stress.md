@@ -35,6 +35,8 @@ On the foreign exchange market, institutional credit stress does not produce a s
 
 </div>
 
+ogImage: "../../assets/images/pic4.jpg"
+
 ## 3. The European Context: SRT Exposure and Capital Ring-Fencing
 
 While the largest concentration of AI debt and BDC funds sits in the United States, the transmission channel into European markets and the euro (EUR) runs directly through bank balance sheets.
