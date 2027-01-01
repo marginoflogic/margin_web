@@ -2,6 +2,7 @@
 title: "Signal Over Noise: What Data Is Actually Required for Consistent Trading"
 pubDatetime: 2026-12-03T04:00:00Z
 description: "Consistent trading does not require news feeds or lagging indicators. This article outlines the four essential execution inputs—institutional volume, multi-pair scanning, risk and correlation limits, and live structural shifts—for a repeatable process."
+ogImage: "../../assets/images/market-noise-vs-essential-execution-data.jpg"
 tags:
   - volume
   - market-mechanics
