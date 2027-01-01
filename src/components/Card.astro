@@ -10,22 +10,46 @@ type Props = {
 
 const { variant: Heading = "h2", id, data, filePath } = Astro.props;
 
-const { title, description, ...props } = data;
+const { title, description, ogImage, ...props } = data;
+const postUrl = getPostUrl(id, filePath, Astro.currentLocale);
+
+const thumbSrc =
+  typeof ogImage === "string" ? ogImage : ogImage?.src;
 ---
 
 <li class="my-6">
-  <a
-    href={getPostUrl(id, filePath, Astro.currentLocale)}
-    class:list={[
-      "text-accent inline-block text-lg font-medium",
-      "decoration-dashed underline-offset-4 hover:underline",
-      "focus-visible:no-underline focus-visible:underline-offset-0",
-    ]}
-  >
-    <Heading transition:name={toTransitionName(id)}>
-      {title}
-    </Heading>
-  </a>
-  <Datetime {...props} />
-  <p>{description}</p>
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
+    {
+      thumbSrc && (
+        <a
+          href={postUrl}
+          class="group border-border block w-full shrink-0 overflow-hidden rounded-md border sm:w-44"
+        >
+          <img
+            src={thumbSrc}
+            alt={title}
+            loading="lazy"
+            class="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+        </a>
+      )
+    }
+
+    <div class="min-w-0 flex-1">
+      <a
+        href={postUrl}
+        class:list={[
+          "text-accent inline-block text-lg font-medium",
+          "decoration-dashed underline-offset-4 hover:underline",
+          "focus-visible:no-underline focus-visible:underline-offset-0",
+        ]}
+      >
+        <Heading transition:name={toTransitionName(id)}>
+          {title}
+        </Heading>
+      </a>
+      <Datetime {...props} />
+      <p class="mt-1">{description}</p>
+    </div>
+  </div>
 </li>
