@@ -21,7 +21,7 @@ const t = useTranslations(locale);
 const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
 const homePath = getRelativeLocaleUrl(locale, "");
-const latestIgPosts = igPosts.slice(0, 3);
+const latestIgPosts = igPosts.slice(0, 1);
 ---
 
 <Layout>
@@ -64,11 +64,11 @@ const latestIgPosts = igPosts.slice(0, 3);
         </div>
       </div>
 
-      <!-- Pravý stĺpec: Kompaktný Market Calendar + Instagram Reels (1/3 šírky) -->
+      <!-- Pravý stĺpec: Market Calendar + 1 Instagram Reel (1/3 šírky) -->
       <aside class="border-border border-t pt-8 lg:border-t-0 lg:border-s lg:ps-8 lg:pt-0">
-        <!-- Kompaktný náhľad kalendára -->
-        <section id="market-calendar-preview" class="border-border mb-6 border-b pb-5">
-          <div class="mb-3 flex items-baseline justify-between gap-2">
+        <!-- Rozšírený náhľad kalendára -->
+        <section id="market-calendar-preview" class="border-border mb-6 border-b pb-6">
+          <div class="mb-4 flex items-baseline justify-between gap-2">
             <h2 class="text-2xl font-semibold tracking-wide">
               Market Calendar
             </h2>
@@ -79,7 +79,7 @@ const latestIgPosts = igPosts.slice(0, 3);
               Full Calendar &rarr;
             </a>
           </div>
-          <ul class="space-y-2 text-xs">
+          <ul class="space-y-2.5 text-sm">
             {
               marketEvents.map(event => (
                 <li
@@ -87,19 +87,19 @@ const latestIgPosts = igPosts.slice(0, 3);
                   data-end-date={event.endDate}
                   data-featured={event.featured ? "true" : "false"}
                 >
-                  <span class="font-mono opacity-65">{event.date}</span>
+                  <span class="font-mono text-xs opacity-65">{event.date}</span>
                   <span class="mx-1.5 opacity-40">&middot;</span>
                   <span class="font-medium">{event.title}</span>
                 </li>
               ))
             }
-            <li id="calendar-empty-msg" class="hidden opacity-65">
+            <li id="calendar-empty-msg" class="hidden text-xs opacity-65">
               No upcoming events scheduled.
             </li>
           </ul>
         </section>
 
-        <!-- Instagram Reels feed -->
+        <!-- Instagram Reels feed (1 najnovší) -->
         <h2 class="mb-6 text-2xl font-semibold tracking-wide">
           Instagram Reels
         </h2>
@@ -178,7 +178,7 @@ const latestIgPosts = igPosts.slice(0, 3);
 
     const featured = upcoming.filter(el => el.dataset.featured === "true");
     const nonFeatured = upcoming.filter(el => el.dataset.featured !== "true");
-    const toShow = new Set([...featured, ...nonFeatured].slice(0, 3));
+    const toShow = new Set([...featured, ...nonFeatured].slice(0, 6));
 
     items.forEach(el => {
       el.classList.toggle("hidden", !toShow.has(el));
