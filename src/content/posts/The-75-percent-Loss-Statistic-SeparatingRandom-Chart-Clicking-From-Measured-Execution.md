@@ -2,6 +2,7 @@
 title: "The 75% Loss Statistic: Separating Random Chart Clicking From Measured Execution"
 pubDatetime: 2026-12-09T16:00:00Z
 description: "Roughly 75% of retail accounts lose money not because of bad luck, but because of random chart clicking. This article breaks down the structural gap between unmeasured trading and consistent, data-driven execution."
+ogImage: "../../assets/images/random-clicking-vs-measured-execution.jpeg"
 tags:
   - volume
   - market-mechanics
