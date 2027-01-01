@@ -49,7 +49,7 @@ const sheetsWebhookUrl = "https://script.google.com/macros/s/AKfycbzPEl-kP3A9ixU
 
               <div class="border-border border-y py-3">
                 <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                  <span class="text-2xl font-bold">€100</span>
+                  <span class="text-2xl font-bold">€150</span>
                   <span class="text-xs font-normal opacity-75">/ one-time</span>
                   <span class="opacity-40">·</span>
                   <span class="text-xs opacity-65">
@@ -104,6 +104,12 @@ const sheetsWebhookUrl = "https://script.google.com/macros/s/AKfycbzPEl-kP3A9ixU
                   Invalidation (SL Ref.) is reached. Client-initiated early
                   exits or manual adjustments do not alter service completion.
                 </li>
+                <li>
+                  <strong class="font-semibold">Upgrade Credit:</strong>{" "}
+                  Upgrade to a 6- or 12-month 30PC plan within 14 days of level
+                  completion and €100 of your SAL fee is credited toward the
+                  subscription.
+                </li>
                 <li class="opacity-75">
                   <strong class="font-semibold">Active Level Management &amp; Risk Support (Excluded / Recommended Add-On):</strong>{" "}
                   Not included in base delivery. Recommended for continuous
@@ -150,35 +156,37 @@ const sheetsWebhookUrl = "https://script.google.com/macros/s/AKfycbzPEl-kP3A9ixU
                 mechanics.
               </p>
 
-              <div class="border-border border-y py-3">
+              <div class="border-border space-y-2 border-y py-3">
                 <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                   <span>
-                    <strong class="text-2xl font-bold">€250</strong>{" "}
-                    <span class="text-xs font-normal opacity-75">/ 3 months</span>
+                    <strong class="text-2xl font-bold">€300</strong>{" "}
+                    <span class="text-xs font-normal opacity-75">/ 3 months (€100/mo)</span>
                   </span>
                   <span class="opacity-40">·</span>
                   <span>
                     <strong class="text-2xl font-bold">€450</strong>{" "}
-                    <span class="text-xs font-normal opacity-75">/ 6 months</span>
+                    <span class="text-xs font-normal opacity-75">/ 6 months (€75/mo)</span>
                   </span>
                   <span class="opacity-40">·</span>
                   <span>
                     <strong class="text-2xl font-bold">€650</strong>{" "}
-                    <span class="text-xs font-normal opacity-75">/ 12 months</span>
-                  </span>
-                  <span class="opacity-40">·</span>
-                  <span class="text-xs opacity-65">
-                    or Cryptocurrency (EUR equivalent)
-                    <a
-                      href="/crypto-guide"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-accent ms-1 hover:underline"
-                    >
-                      (How to pay?)
-                    </a>
+                    <span class="text-xs font-normal opacity-75">/ 12 months (€54/mo)</span>
                   </span>
                 </div>
+                <div class="text-xs opacity-65">
+                  or Cryptocurrency (EUR equivalent)
+                  <a
+                    href="/crypto-guide"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-accent ms-1 hover:underline"
+                  >
+                    (How to pay?)
+                  </a>
+                </div>
+                <p class="text-accent text-xs font-medium">
+                  XMR Payment Benefit: Active Level Management &amp; Risk Support (ALM) included free with 6- or 12-month plans paid in Monero (XMR).
+                </p>
               </div>
 
               <ul class="list-disc space-y-2.5 pl-4 text-[15px] leading-relaxed opacity-85">
@@ -226,7 +234,8 @@ const sheetsWebhookUrl = "https://script.google.com/macros/s/AKfycbzPEl-kP3A9ixU
                 </li>
                 <li class="opacity-75">
                   <strong class="font-semibold">Active Level Management &amp; Risk Support (Excluded / Recommended Add-On):</strong>{" "}
-                  Not included in base coverage. Recommended for continuous
+                  Not included in base coverage (included free with 6- or
+                  12-month plans paid in Monero XMR). Recommended for continuous
                   volume-flow monitoring, early-exit context, and real-time risk
                   adjustments throughout each level's lifecycle.
                 </li>
@@ -272,7 +281,7 @@ const sheetsWebhookUrl = "https://script.google.com/macros/s/AKfycbzPEl-kP3A9ixU
                 service, focused on order-flow shifts and structural protection.
               </p>
 
-              <div class="border-border border-y py-3">
+              <div class="border-border space-y-1.5 border-y py-3">
                 <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                   <span class="text-2xl font-bold">+€50</span>
                   <span class="text-xs font-normal opacity-75">
@@ -291,6 +300,9 @@ const sheetsWebhookUrl = "https://script.google.com/macros/s/AKfycbzPEl-kP3A9ixU
                     </a>
                   </span>
                 </div>
+                <p class="text-accent text-xs font-medium">
+                  Free with 6- or 12-month 30PC plans paid in Monero (XMR).
+                </p>
               </div>
 
               <ul class="list-disc space-y-2.5 pl-4 text-[15px] leading-relaxed opacity-85">
@@ -556,7 +568,7 @@ const sheetsWebhookUrl = "https://script.google.com/macros/s/AKfycbzPEl-kP3A9ixU
                 </div>
               </div>
               <span class="text-base font-semibold whitespace-nowrap">
-                €100 <span class="text-xs font-normal opacity-75">/ one-time</span>
+                €150 <span class="text-xs font-normal opacity-75">/ one-time</span>
               </span>
             </label>
 
@@ -599,12 +611,12 @@ const sheetsWebhookUrl = "https://script.google.com/macros/s/AKfycbzPEl-kP3A9ixU
                   <input
                     type="radio"
                     name="coverage_duration"
-                    value="250"
+                    value="300"
                     data-label="3 months"
                     class="sr-only"
                   />
-                  <span class="font-semibold">€250</span>
-                  <span class="text-xs opacity-75">3 months</span>
+                  <span class="font-semibold">€300</span>
+                  <span class="text-xs opacity-75">3 months (€100/mo)</span>
                 </label>
                 <label class="border-border has-checked:border-accent has-checked:text-accent flex cursor-pointer flex-col items-center rounded border px-3 py-2 text-center text-sm transition-colors">
                   <input
@@ -615,7 +627,7 @@ const sheetsWebhookUrl = "https://script.google.com/macros/s/AKfycbzPEl-kP3A9ixU
                     class="sr-only"
                   />
                   <span class="font-semibold">€450</span>
-                  <span class="text-xs opacity-75">6 months</span>
+                  <span class="text-xs opacity-75">6 months (€75/mo)</span>
                 </label>
                 <label class="border-border has-checked:border-accent has-checked:text-accent flex cursor-pointer flex-col items-center rounded border px-3 py-2 text-center text-sm transition-colors">
                   <input
@@ -626,7 +638,7 @@ const sheetsWebhookUrl = "https://script.google.com/macros/s/AKfycbzPEl-kP3A9ixU
                     class="sr-only"
                   />
                   <span class="font-semibold">€650</span>
-                  <span class="text-xs opacity-75">12 months</span>
+                  <span class="text-xs opacity-75">12 months (€54/mo)</span>
                 </label>
               </div>
             </div>
@@ -648,11 +660,14 @@ const sheetsWebhookUrl = "https://script.google.com/macros/s/AKfycbzPEl-kP3A9ixU
                     Active Level Management &amp; Risk Support (ALM)
                   </span>
                   <span class="block text-xs opacity-65">
-                    Optional add-on for SAL or full 30PC term
+                    Optional add-on for SAL or full 30PC term (Free with 6/12m 30PC in XMR)
                   </span>
                 </div>
               </div>
-              <span class="text-base font-semibold whitespace-nowrap">
+              <span
+                id="svc-alm-price"
+                class="text-base font-semibold whitespace-nowrap"
+              >
                 +€50 <span class="text-xs font-normal opacity-75">/ one-time add-on</span>
               </span>
             </label>
@@ -737,7 +752,7 @@ const sheetsWebhookUrl = "https://script.google.com/macros/s/AKfycbzPEl-kP3A9ixU
             <legend class="mb-2 block text-sm font-medium">
               Payment Currency <span class="text-accent">*</span>
             </legend>
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <label class="border-border has-checked:border-accent has-checked:text-accent flex cursor-pointer items-center gap-2.5 rounded-md border px-4 py-3 text-sm transition-colors">
                 <input
                   type="radio"
@@ -752,11 +767,21 @@ const sheetsWebhookUrl = "https://script.google.com/macros/s/AKfycbzPEl-kP3A9ixU
                 <input
                   type="radio"
                   name="payment_currency"
-                  value="Cryptocurrency (EUR equivalent)"
+                  value="Monero (XMR)"
                   required
                   class="accent-accent size-4 shrink-0 cursor-pointer"
                 />
-                <span>Cryptocurrency (EUR equivalent)</span>
+                <span>Monero (XMR)</span>
+              </label>
+              <label class="border-border has-checked:border-accent has-checked:text-accent flex cursor-pointer items-center gap-2.5 rounded-md border px-4 py-3 text-sm transition-colors">
+                <input
+                  type="radio"
+                  name="payment_currency"
+                  value="Other Cryptocurrency (EUR equivalent)"
+                  required
+                  class="accent-accent size-4 shrink-0 cursor-pointer"
+                />
+                <span>Other Crypto</span>
               </label>
             </div>
             <p class="mt-2 text-xs opacity-75">
@@ -896,6 +921,7 @@ const sheetsWebhookUrl = "https://script.google.com/macros/s/AKfycbzPEl-kP3A9ixU
 
     const durationsBox = document.getElementById("svc-30pc-durations");
     const price30PCEl = document.getElementById("svc-30pc-price");
+    const priceALMEl = document.getElementById("svc-alm-price");
 
     const almStandaloneFields = document.getElementById("alm-standalone-fields");
     const almBaseRef = document.getElementById(
@@ -931,6 +957,7 @@ const sheetsWebhookUrl = "https://script.google.com/macros/s/AKfycbzPEl-kP3A9ixU
       !cbMC ||
       !durationsBox ||
       !price30PCEl ||
+      !priceALMEl ||
       !almStandaloneFields ||
       !almBaseRef ||
       !almBaseConfirm ||
@@ -959,10 +986,22 @@ const sheetsWebhookUrl = "https://script.google.com/macros/s/AKfycbzPEl-kP3A9ixU
       };
     };
 
+    const isXmrAlmFree = () => {
+      const selectedDuration = getSelectedDuration();
+      const currencyRadio = form.querySelector<HTMLInputElement>(
+        'input[name="payment_currency"]:checked'
+      );
+      const isLong30PC =
+        cb30PC.checked &&
+        selectedDuration !== null &&
+        (selectedDuration.price === 450 || selectedDuration.price === 650);
+      return isLong30PC && currencyRadio?.value === "Monero (XMR)";
+    };
+
     const updateSummary = () => {
       let total = 0;
 
-      if (cbSAL.checked) total += 100;
+      if (cbSAL.checked) total += 150;
 
       const selectedDuration = getSelectedDuration();
       if (selectedDuration) {
@@ -982,7 +1021,14 @@ const sheetsWebhookUrl = "https://script.google.com/macros/s/AKfycbzPEl-kP3A9ixU
         durationsBox.classList.remove("grid");
       }
 
-      if (cbALM.checked) total += 50;
+      const almFree = isXmrAlmFree();
+      if (almFree) {
+        priceALMEl.innerHTML = `<span class="text-accent">€0</span> <span class="text-xs font-normal opacity-75">(Free with XMR)</span>`;
+      } else {
+        priceALMEl.innerHTML = `+€50 <span class="text-xs font-normal opacity-75">/ one-time add-on</span>`;
+      }
+
+      if (cbALM.checked && !almFree) total += 50;
       if (cbMC.checked) total += 30;
 
       const isStandaloneALM = cbALM.checked && !cbSAL.checked && !cb30PC.checked;
@@ -1061,7 +1107,9 @@ const sheetsWebhookUrl = "https://script.google.com/macros/s/AKfycbzPEl-kP3A9ixU
     });
 
     form
-      .querySelectorAll<HTMLInputElement>('input[name="coverage_duration"]')
+      .querySelectorAll<HTMLInputElement>(
+        'input[name="coverage_duration"], input[name="payment_currency"]'
+      )
       .forEach(radio => {
         radio.addEventListener("change", updateSummary);
       });
@@ -1088,8 +1136,8 @@ const sheetsWebhookUrl = "https://script.google.com/macros/s/AKfycbzPEl-kP3A9ixU
 
       if (cbSAL.checked) {
         codes.push("SAL");
-        items.push("- Single Active Level (SAL) — €100 / one-time");
-        total += 100;
+        items.push("- Single Active Level (SAL) — €150 / one-time");
+        total += 150;
       }
 
       if (cb30PC.checked) {
@@ -1125,13 +1173,20 @@ const sheetsWebhookUrl = "https://script.google.com/macros/s/AKfycbzPEl-kP3A9ixU
         }
       }
 
+      const almFree = isXmrAlmFree();
       if (cbALM.checked) {
         codes.push("ALM");
         const almSuffix = isStandaloneALM ? ` (Base Ref: ${baseRefVal})` : "";
-        items.push(
-          `- Active Level Management & Risk Support (ALM) — +€50 / one-time add-on${almSuffix}`
-        );
-        total += 50;
+        if (almFree) {
+          items.push(
+            "- Active Level Management & Risk Support (ALM) — €0 (Included with XMR)"
+          );
+        } else {
+          items.push(
+            `- Active Level Management & Risk Support (ALM) — +€50 / one-time add-on${almSuffix}`
+          );
+          total += 50;
+        }
       }
 
       if (cbMC.checked) {
