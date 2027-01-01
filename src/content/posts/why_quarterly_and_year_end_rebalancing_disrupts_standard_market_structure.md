@@ -4,7 +4,7 @@ author: Margin of Logic
 pubDatetime: 2026-11-23T17:00:00Z
 featured: true
 draft: false
-ogImage: "../../assets/images/rebalancing.png"
+ogImage: "/ig/rebalancing.png"
 tags:
   - market-mechanics
   - liquidity
