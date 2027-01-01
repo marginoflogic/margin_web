@@ -2,6 +2,7 @@
 title: "The Mechanics of Hidden Correlation: Measuring True Account Exposure"
 pubDatetime: 2026-11-28T16:00:00Z
 description: "Opening EUR/USD, GBP/USD, and AUD/USD is not diversification—all three depend on the US dollar. One institutional shift hits all three stop-losses together. Real risk management measures total currency exposure."
+ogImage: "../../assets/images/hidden-correlation-multiplied-risk-mechanism.jpg"
 tags:
   - volume
   - market-mechanics
