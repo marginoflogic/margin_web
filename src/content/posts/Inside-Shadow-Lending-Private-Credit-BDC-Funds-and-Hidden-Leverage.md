@@ -10,6 +10,8 @@ draft: false
 featured: false
 ---
 
+*Series: The 2028 Credit Test (Part 2 of 5)*
+
 Part 1 outlined the post-2008 migration of corporate credit from regulated commercial banks into non-bank investment funds. To understand the mechanics of a potential 2028 credit test, the next step is examining the internal structure of these lenders—specifically private credit funds and Business Development Companies (BDCs)—and the indicators showing early cash-flow stress in 2026.
 
 ## 1. Layered Leverage: Equity Capital vs. Bank Credit Lines
