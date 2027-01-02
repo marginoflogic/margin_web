@@ -1,5 +1,5 @@
 ---
-title: "Part 5: The Credit Stress Dashboard — Objective Indicators to Track Ahead of 2028"
+title: "Part 5_The Credit Stress Dashboard — Objective Indicators to Track Ahead of 2028"
 author: Margin of Logic
 pubDatetime: 2027-01-02T19:00:00Z
 featured: true
