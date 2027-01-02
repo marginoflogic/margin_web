@@ -10,6 +10,8 @@ draft: false
 featured: false
 ---
 
+*Series: The 2028 Credit Test (Part 1 of 5)*
+
 Financial markets often treat banking regulation as a background technicality until liquidity suddenly disappears from stocks, forex, or commodities. The framework currently shaping global credit markets—and setting up a major refinancing test in 2028—began immediately after the 2008 financial crisis.
 
 To prevent another taxpayer-funded banking collapse, global regulators introduced the Basel III framework. The objective was straightforward: force traditional commercial banks to hold significantly more loss-absorbing capital against risky loans. While those rules made regulated bank balance sheets appear safer on paper, they did not eliminate the demand for high-risk corporate borrowing. Instead, they changed where that risk lives.
