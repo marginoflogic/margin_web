@@ -10,6 +10,8 @@ draft: false
 featured: false
 ---
 
+*Series: The 2028 Credit Test (Part 3 of 5)*
+
 Parts 1 and 2 established how post-2008 capital rules shifted corporate credit into private credit funds and Business Development Companies (BDCs), where layered bank leverage and rising Payment-in-Kind (PIK) balances are already visible. Part 3 examines the single largest capital-intensive sector absorbing this debt—artificial intelligence infrastructure—and the refinancing schedule converging in 2028.
 
 ## 1. The Scale of AI Debt and Circular Vendor Financing
