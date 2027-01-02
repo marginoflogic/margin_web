@@ -10,6 +10,8 @@ draft: false
 featured: false
 ---
 
+*Series: The 2028 Credit Test (Part 4 of 5)*
+
 Parts 1 through 3 mapped the build-up of corporate and AI infrastructure debt inside private credit funds, Business Development Companies (BDCs), and life insurers ahead of the 2028 refinancing wall. A common assumption among market participants is that stress inside private, non-bank lending remains isolated from public exchanges. In practice, the exact opposite occurs: because private credit loans are illiquid, funding stress transmits rapidly into the most liquid global markets—forex, gold, equity indices, and cryptocurrencies.
 
 ## 1. The Liquidation Hierarchy: Selling What Can Be Sold
